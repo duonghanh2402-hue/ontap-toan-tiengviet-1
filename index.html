@@ -654,13 +654,73 @@ async function speakVi(text, btnEl = null) {
   }
 }
 
-function speakVowelsList(vowels) {
-  const phrased = vowels.map(v => `vần ${v}`).join(', ');
-  speakVi(phrased);
+// Từ điển chuẩn hóa phát âm Tiếng Việt cho toàn bộ hệ thống vần Lớp 1
+const VOWEL_LEXICON = {
+  an: { p: 'an', w: 'bạn thân' }, ăn: { p: 'ăn', w: 'khăn rằn' }, ân: { p: 'ân', w: 'sân trường' },
+  on: { p: 'on', w: 'nón lá' }, ôn: { p: 'ôn', w: 'lớn khôn' }, ơn: { p: 'ơn', w: 'sơn ca' },
+  en: { p: 'en', w: 'đèn pin' }, ên: { p: 'ên', w: 'ngọn nến' }, in: { p: 'in', w: 'chín mọng' }, un: { p: 'un', w: 'cún con' },
+  am: { p: 'am', w: 'quả cam' }, ăm: { p: 'ăm', w: 'tăm tre' }, âm: { p: 'âm', w: 'củ sâm' },
+  om: { p: 'om', w: 'đom đóm' }, ôm: { p: 'ôm', w: 'con tôm' }, ơm: { p: 'ơm', w: 'mâm cơm' },
+  em: { p: 'em', w: 'que kem' }, êm: { p: 'êm', w: 'thềm nhà' }, im: { p: 'im', w: 'con chim' }, um: { p: 'um', w: 'chùm nho' },
+  ai: { p: 'ai', w: 'chùm vải' }, ay: { p: 'ay', w: 'máy bay' }, ây: { p: 'ây', w: 'đám mây' },
+  oi: { p: 'oi', w: 'con voi' }, ôi: { p: 'ôi', w: 'mâm xôi' }, ơi: { p: 'ơi', w: 'đồ chơi' },
+  ui: { p: 'ui', w: 'túi quà' }, ưi: { p: 'ưi', w: 'gửi thư' },
+  ao: { p: 'ao', w: 'ngôi sao' }, eo: { p: 'eo', w: 'cái kẹo' },
+  au: { p: 'au', w: 'rau cải' }, âu: { p: 'âu', w: 'con trâu' }, êu: { p: 'êu', w: 'con sếu' },
+  iu: { p: 'iu', w: 'quả lựu' }, ưu: { p: 'ưu', w: 'cừu non' },
+  ac: { p: 'ác', w: 'con hạc' }, ăc: { p: 'ắc', w: 'màu sắc' }, âc: { p: 'ấc', w: 'quả gấc' },
+  oc: { p: 'óc', w: 'con sóc' }, ôc: { p: 'ốc', w: 'gốc cây' }, uc: { p: 'úc', w: 'hoa cúc' }, ưc: { p: 'ức', w: 'bức tranh' },
+  at: { p: 'át', w: 'bãi cát' }, ăt: { p: 'ắt', w: 'mặt trời' }, ât: { p: 'ất', w: 'trái đất' },
+  ot: { p: 'ót', w: 'tiếng hót' }, ôt: { p: 'ốt', w: 'cà rốt' }, ơt: { p: 'ớt', w: 'quả ớt' },
+  et: { p: 'ét', w: 'bánh tét' }, êt: { p: 'ết', w: 'ngày Tết' }, it: { p: 'ít', w: 'con vịt' },
+  ut: { p: 'út', w: 'bút chì' }, ưt: { p: 'ứt', w: 'mứt dừa' },
+  ap: { p: 'áp', w: 'xe đạp' }, ăp: { p: 'ắp', w: 'bắp ngô' }, âp: { p: 'ấp', w: 'ấm áp' },
+  op: { p: 'óp', w: 'họp lớp' }, ôp: { p: 'ốp', w: 'hộp sữa' }, ơp: { p: 'ớp', w: 'lớp học' },
+  ep: { p: 'ép', w: 'đôi dép' }, êp: { p: 'ếp', w: 'bếp lửa' }, ip: { p: 'íp', w: 'bìm bịp' }, up: { p: 'úp', w: 'búp sen' },
+  anh: { p: 'anh', w: 'bầu trời xanh' }, ênh: { p: 'ênh', w: 'bập bênh' }, inh: { p: 'inh', w: 'bình minh' },
+  ach: { p: 'ách', w: 'quyển sách' }, êch: { p: 'ếch', w: 'con ếch' }, ich: { p: 'ích', w: 'tờ lịch' },
+  ang: { p: 'ang', w: 'ánh nắng' }, ăng: { p: 'ăng', w: 'vầng trăng' }, âng: { p: 'âng', w: 'vâng lời' },
+  ong: { p: 'ong', w: 'con ong' }, ông: { p: 'ông', w: 'dòng sông' }, ung: { p: 'ung', w: 'trung thu' }, ưng: { p: 'ưng', w: 'bánh chưng' },
+  iêc: { p: 'yếc', w: 'bữa tiệc' }, iên: { p: 'yên', w: 'bãi biển' }, iêp: { p: 'yếp', w: 'tấm thiệp' },
+  iêng: { p: 'yêng', w: 'cái kiềng' }, iêm: { p: 'yêm', w: 'thanh kiếm' }, yên: { p: 'yên', w: 'chim yến' },
+  iêt: { p: 'yết', w: 'viết bài' }, iêu: { p: 'yêu', w: 'cánh diều' }, yêu: { p: 'yêu', w: 'yêu quý' },
+  uôi: { p: 'uôi', w: 'quả chuối' }, uôm: { p: 'uôm', w: 'cánh buồm' }, uôc: { p: 'uốc', w: 'ngọn đuốc' },
+  uôt: { p: 'uốt', w: 'con chuột' }, uôn: { p: 'uôn', w: 'chuồn chuồn' }, uông: { p: 'uông', w: 'quả chuông' },
+  ươi: { p: 'ươi', w: 'quả bưởi' }, ươu: { p: 'ươu', w: 'con hươu' }, ươc: { p: 'ước', w: 'thước kẻ' },
+  ươt: { p: 'ướt', w: 'xanh mướt' }, ươm: { p: 'ươm', w: 'con bướm' }, ướp: { p: 'ướp', w: 'giàn mướp' },
+  ươn: { p: 'ươn', w: 'khu vườn' }, ương: { p: 'ương', w: 'quê hương' },
+  oa: { p: 'oa', w: 'bông hoa' }, oe: { p: 'oe', w: 'chích chòe' }, oan: { p: 'oan', w: 'ngoan ngoãn' },
+  oăn: { p: 'oăn', w: 'tóc xoăn' }, oat: { p: 'oát', w: 'hoạt hình' }, oai: { p: 'oai', w: 'quả xoài' },
+  uê: { p: 'uê', w: 'hoa huệ' }, uy: { p: 'uy', w: 'tàu thủy' }, uân: { p: 'uân', w: 'mùa xuân' },
+  uât: { p: 'uất', w: 'sản xuất' }, uyên: { p: 'uyên', w: 'thuyền buồm' }, uyêt: { p: 'uyết', w: 'tuyết trắng' }
+};
+
+function getVowelInfo(v) {
+  const key = String(v || '').trim().toLowerCase();
+  return VOWEL_LEXICON[key] || { p: key, w: '' };
+}
+
+function speakVowelPractice(v, btnEl = null) {
+  const info = getVowelInfo(v);
+  const phrase = info.w ? `vần ${info.p}, trong từ ${info.w}` : `vần ${info.p}`;
+  speakVi(phrase, btnEl);
+}
+
+function speakVowelDictation(v, btnEl = null) {
+  const info = getVowelInfo(v);
+  speakVi(`vần ${info.p}`, btnEl);
+}
+
+async function speakVowelsList(vowels, isDictation = false) {
+  const items = vowels.map(v => {
+    const info = getVowelInfo(v);
+    return (!isDictation && info.w) ? `vần ${info.p}, trong từ ${info.w}` : `vần ${info.p}`;
+  });
+  speakVi(items.join('. '));
 }
 
 function speakWordsList(words) {
-  speakVi(words.join(', '));
+  speakVi(words.join('. '));
 }
 
 if ('speechSynthesis' in window) {
@@ -2945,13 +3005,13 @@ function renderVietExam(id) {
           <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200">
             <div class="flex items-center justify-between mb-2">
               <span class="font-bold text-emerald-900 text-sm">1. Luyện đọc vần (bấm vào từng vần để nghe):</span>
-              <button type="button" onclick="speakVowelsList(${JSON.stringify(ex.vowels).replace(/"/g, '&quot;')})" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center gap-1 hover:bg-emerald-700">
+              <button type="button" onclick="speakVowelsList(${JSON.stringify(ex.vowels).replace(/"/g, '&quot;')}, false)" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center gap-1 hover:bg-emerald-700">
                 <i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>Nghe tất cả</span>
               </button>
             </div>
             <div class="flex flex-wrap gap-2">
               ${ex.vowels.map(v => `
-                <button type="button" onclick="speakVi('vần ${v}', this)" class="btn-touch px-3.5 py-1.5 rounded-xl bg-white border-2 border-emerald-200 hover:border-emerald-500 font-extrabold text-base text-slate-800 transition">${v}</button>
+                <button type="button" onclick="speakVowelPractice('${v}', this)" class="btn-touch px-3.5 py-1.5 rounded-xl bg-white border-2 border-emerald-200 hover:border-emerald-500 font-extrabold text-base text-slate-800 transition">${v}</button>
               `).join('')}
             </div>
           </div>
@@ -3064,7 +3124,7 @@ function renderVietExam(id) {
         <div class="p-3.5 rounded-2xl bg-sky-50/50 border border-sky-200">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <span class="font-bold text-slate-800">Bài 1. Nghe – viết 10 vần (Bấm vào nút loa từng ô để nghe và gõ lại):</span>
-            <button type="button" onclick="speakVowelsList(${JSON.stringify(ex.dictVowels).replace(/"/g, '&quot;')})" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold flex items-center gap-1 hover:bg-sky-700">
+            <button type="button" onclick="speakVowelsList(${JSON.stringify(ex.dictVowels).replace(/"/g, '&quot;')}, true)" class="px-3 py-1.5 rounded-xl bg-sky-600 text-white text-xs font-bold flex items-center gap-1 hover:bg-sky-700">
               <i data-lucide="volume-2" class="w-3.5 h-3.5"></i><span>Nghe cả 10 vần</span>
             </button>
           </div>
@@ -3073,7 +3133,7 @@ function renderVietExam(id) {
               <div class="p-2 rounded-xl bg-white border border-slate-200 flex flex-col gap-1">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-slate-400">Vần ${idx + 1}</span>
-                  <button type="button" onclick="speakVi('vần ${v}', this)" class="p-1.5 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200" title="Nghe vần ${idx + 1}">
+                  <button type="button" onclick="speakVowelDictation('${v}', this)" class="p-1.5 rounded-lg bg-sky-100 text-sky-700 hover:bg-sky-200" title="Nghe vần ${idx + 1}">
                     <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
@@ -3452,7 +3512,7 @@ function renderVietExamV2(ex) {
         <div class="space-y-3">
           <div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200 flex flex-wrap items-center gap-2">
             <span class="font-bold text-emerald-900 text-sm mr-1">1. Đọc vần:</span>
-            ${ex.vowels.map(v => `<button type="button" onclick="speakVi('vần ${v}', this)" class="btn-touch px-3 py-1 rounded-xl bg-white border border-emerald-300 font-extrabold text-base text-slate-800 hover:border-emerald-600">${v}</button>`).join('')}
+            ${ex.vowels.map(v => `<button type="button" onclick="speakVowelPractice('${v}', this)" class="btn-touch px-3 py-1 rounded-xl bg-white border border-emerald-300 font-extrabold text-base text-slate-800 hover:border-emerald-600">${v}</button>`).join('')}
           </div>
           <div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-200 flex flex-wrap items-center gap-2">
             <span class="font-bold text-amber-900 text-sm mr-1">2. Đọc từ:</span>
@@ -3564,7 +3624,7 @@ function renderVietExamV2(ex) {
               <div class="p-2 rounded-xl bg-white border border-slate-200 flex flex-col gap-1">
                 <div class="flex items-center justify-between">
                   <span class="text-xs font-bold text-slate-400">Vần ${idx + 1}</span>
-                  <button type="button" onclick="speakVi('vần ${v}', this)" class="p-1 rounded bg-sky-100 text-sky-700"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+                  <button type="button" onclick="speakVowelDictation('${v}', this)" class="p-1 rounded bg-sky-100 text-sky-700"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
                 </div>
                 <input type="text" id="v2-dv-${idx}" placeholder="..." class="w-full h-9 text-center font-extrabold rounded-lg border border-slate-300 outline-none" />
                 <div id="fb-v2-dv-${idx}" class="text-[11px] font-bold text-center min-h-[14px]"></div>
