@@ -79,7 +79,7 @@
             Chúc QUANG ĐẠI học giỏi
           </h1>
           <p class="text-xs sm:text-sm font-bold text-slate-500">
-            Ôn Tập Cuối Học Kì I • Lớp 1 (20 Đề Toán + 20 Đề Tiếng Việt)
+            Ôn Tập Cuối Học Kì I • Lớp 1 (30 Đề Toán + 30 Đề Tiếng Việt)
           </p>
         </div>
       </div>
@@ -124,8 +124,8 @@
 
   <!-- Modal Cài đặt Giọng đọc Tiếng Việt -->
   <div id="tts-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 border-2 border-amber-300 shadow-2xl">
-      <div class="flex items-center justify-between mb-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 border-2 border-amber-300 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-3">
         <div class="flex items-center gap-2.5">
           <span class="w-10 h-10 rounded-2xl bg-orange-100 text-orange-600 flex items-center justify-center">
             <i data-lucide="volume-2" class="w-5 h-5"></i>
@@ -137,29 +137,41 @@
         </button>
       </div>
 
+      <div id="tts-status-badge" class="mb-4"></div>
+
       <div class="space-y-4 text-sm text-slate-600">
         <div>
           <label class="block font-bold text-slate-800 mb-1.5">Chế độ phát âm Tiếng Việt:</label>
           <select id="tts-mode-select" onchange="changeTtsMode(this.value)" class="w-full p-3 rounded-xl border-2 border-slate-200 font-semibold text-slate-800 bg-slate-50 focus:border-orange-500 outline-none">
-            <option value="auto">Tự động 3 lớp (Khuyên dùng – Chạy mọi máy)</option>
+            <option value="auto">Tự động 3 lớp (Khuyên dùng – Ưu tiên AI Gemini)</option>
             <option value="online">Giọng Tiếng Việt trực tuyến (Không cần Key)</option>
             <option value="browser">Giọng Tiếng Việt cài sẵn trên máy (Edge/Mac)</option>
           </select>
         </div>
 
-        <div>
-          <label class="block font-bold text-slate-800 mb-1">Gemini API Key (Tùy chọn khi tải về máy):</label>
-          <input type="password" id="tts-apikey-input" placeholder="Dán khóa API nếu muốn dùng giọng AI..." class="w-full p-3 rounded-xl border-2 border-slate-200 text-slate-800 focus:border-orange-500 outline-none" />
-          <p class="text-xs text-slate-400 mt-1">Nếu để trống, ứng dụng tự động dùng giọng Tiếng Việt trực tuyến hoặc giọng trình duyệt.</p>
+        <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
+          <label class="block font-bold text-slate-800">Gemini API Key (Để phát âm chuẩn từng vần như trên Gemini):</label>
+          <div class="flex gap-2">
+            <input type="password" id="tts-apikey-input" placeholder="Dán mã khóa AIza... vào đây" class="flex-1 p-2.5 rounded-xl border-2 border-amber-300 bg-white text-slate-800 focus:border-orange-500 outline-none" />
+            <button type="button" onclick="clearTtsApiKey()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 hover:bg-rose-50 hover:text-rose-600 text-xs font-bold text-slate-600 transition" title="Xóa khóa đã lưu">
+              Xóa
+            </button>
+          </div>
+          <div class="text-xs text-slate-600 leading-relaxed space-y-1 pt-1">
+            <p class="font-bold text-amber-900">Cách lấy mã API miễn phí (chỉ mất 30 giây):</p>
+            <p>1. Truy cập trang <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-sky-600 underline font-bold">aistudio.google.com/apikey</a> và đăng nhập Gmail.</p>
+            <p>2. Bấm nút <strong>Create API key</strong> (Tạo khóa API) rồi sao chép đoạn mã bắt đầu bằng <code>AIza...</code>.</p>
+            <p>3. Dán vào ô phía trên và bấm <strong>Lưu</strong> (trình duyệt sẽ tự nhớ cho các lần học sau).</p>
+          </div>
         </div>
 
-        <div class="pt-2 flex items-center justify-between gap-2">
+        <div class="pt-1 flex items-center justify-between gap-2">
           <button type="button" onclick="testVietnameseVoice()" class="btn-touch flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold flex items-center justify-center gap-2 transition">
             <i data-lucide="play" class="w-4 h-4 fill-current"></i>
-            <span>Nghe thử giọng Tiếng Việt</span>
+            <span>Nghe thử đọc vần</span>
           </button>
-          <button type="button" onclick="saveTtsSettings()" class="btn-touch px-5 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold transition">
-            Lưu
+          <button type="button" onclick="saveTtsSettings()" class="btn-touch px-6 py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white font-bold transition">
+            Lưu cài đặt
           </button>
         </div>
       </div>
@@ -326,42 +338,58 @@ function stopSpeaking() {
   ttsSessionId++;
   const player = document.getElementById('tts-player');
   if (player) {
-    try {
-      player.pause();
-      player.removeAttribute('src');
-      player.load();
-    } catch (e) {}
+    try { player.pause(); player.currentTime = 0; } catch (e) {}
   }
-  if (activeAudio) {
-    try { activeAudio.pause(); activeAudio.src = ''; } catch (e) {}
-    activeAudio = null;
+  if (activeAudio && activeAudio !== player) {
+    try { activeAudio.pause(); } catch (e) {}
   }
+  activeAudio = null;
   if ('speechSynthesis' in window) {
     try { window.speechSynthesis.cancel(); } catch (e) {}
   }
   setSpeakingUI(false);
 }
 
-function setSpeed(val) {
+function setSpeed(spd) {
   playClick();
-  appState.speed = val;
+  appState.speed = spd;
   const bSlow = document.getElementById('spd-slow');
   const bNorm = document.getElementById('spd-norm');
   if (bSlow && bNorm) {
-    bSlow.className = val === 0.85
-      ? 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-orange-600 shadow-sm'
-      : 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
-    bNorm.className = val === 1.0
-      ? 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-orange-600 shadow-sm'
-      : 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+    if (spd < 1) {
+      bSlow.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-orange-600 shadow-sm';
+      bNorm.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+    } else {
+      bNorm.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-orange-600 shadow-sm';
+      bSlow.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition text-slate-600 hover:text-slate-900';
+    }
   }
-  showToast(`Tốc độ đọc: ${val === 0.85 ? 'Chậm (0.85x)' : 'Vừa (1.0x)'}`);
+}
+
+function updateTtsStatusBadge() {
+  const badge = document.getElementById('tts-status-badge');
+  if (!badge) return;
+  const hasKey = Boolean(appState.apiKey && appState.apiKey.trim());
+  const isCanvas = window.location.protocol !== 'file:' && !hasKey && (window.location.hostname.includes('googleusercontent') || window.location.hostname.includes('gstatic'));
+  if (hasKey || isCanvas) {
+    badge.innerHTML = `<div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold flex items-center gap-2">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+      <span>Đang kích hoạt <strong>Giọng AI Gemini</strong> (Đọc chuẩn từng vần như giáo viên).</span>
+    </div>`;
+  } else {
+    badge.innerHTML = `<div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-sky-800 text-xs font-bold flex items-center gap-2">
+      <i data-lucide="info" class="w-4 h-4 text-sky-600 shrink-0"></i>
+      <span>Chưa nhập API Key: Đang dùng <strong>Giọng Web dự phòng</strong> (kèm từ mẫu để tránh đọc sai vần).</span>
+    </div>`;
+  }
+  if (window.lucide) lucide.createIcons();
 }
 
 function openTtsModal() {
   playClick();
   document.getElementById('tts-mode-select').value = appState.ttsMode;
   document.getElementById('tts-apikey-input').value = appState.apiKey;
+  updateTtsStatusBadge();
   document.getElementById('tts-modal').classList.remove('hidden');
 }
 
@@ -374,19 +402,31 @@ function changeTtsMode(val) {
   localStorage.setItem('qd_tts_mode', val);
 }
 
+function clearTtsApiKey() {
+  playClick();
+  appState.apiKey = '';
+  localStorage.removeItem('qd_gemini_key');
+  const inp = document.getElementById('tts-apikey-input');
+  if (inp) inp.value = '';
+  updateTtsStatusBadge();
+  showToast('Đã xóa Gemini API Key!');
+}
+
 function saveTtsSettings() {
   const mode = document.getElementById('tts-mode-select').value;
   const key = document.getElementById('tts-apikey-input').value.trim();
   appState.ttsMode = mode;
   appState.apiKey = key;
   localStorage.setItem('qd_tts_mode', mode);
-  localStorage.setItem('qd_gemini_key', key);
+  if (key) localStorage.setItem('qd_gemini_key', key);
+  else localStorage.removeItem('qd_gemini_key');
+  updateTtsStatusBadge();
   closeTtsModal();
-  showToast('Đã lưu cài đặt giọng đọc Tiếng Việt!');
+  showToast(key ? 'Đã lưu Gemini API Key! Giọng AI đã sẵn sàng.' : 'Đã lưu cài đặt giọng đọc!');
 }
 
 function testVietnameseVoice() {
-  speakVi('Chào Quang Đại! Chúc con ôn tập thật tốt và đạt điểm mười môn Tiếng Việt nhé!');
+  speakVi('Chào Quang Đại! Vần ươu, vần oăn, vần uyên. Chúc con học thật giỏi nhé!');
 }
 
 function base64ToUint8Array(base64) {
@@ -708,7 +748,14 @@ function speakVowelPractice(v, btnEl = null) {
 
 function speakVowelDictation(v, btnEl = null) {
   const info = getVowelInfo(v);
-  speakVi(`vần ${info.p}`, btnEl);
+  const hasGemini = Boolean(appState.apiKey && appState.apiKey.trim()) ||
+    (window.location.protocol !== 'file:' && (window.location.hostname.includes('googleusercontent') || window.location.hostname.includes('gstatic')));
+  // Nếu chưa nhập API Key (dùng giọng web thông thường), kèm tiếng mẫu với các vần ghép khó để tránh đọc sai
+  const isComplexRhyme = v.length >= 3 || /[ăâêôơư]/.test(v);
+  const phrase = (!hasGemini && isComplexRhyme && info.w)
+    ? `vần ${info.p}, như trong từ ${info.w}`
+    : `vần ${info.p}`;
+  speakVi(phrase, btnEl);
 }
 
 async function speakVowelsList(vowels, isDictation = false) {
@@ -1447,7 +1494,266 @@ const MATH_EXAMS = [
       targetPick: { target: 10, cards: [{ expr: '9 + 1', ok: true }, { expr: '4 + 6', ok: true }, { expr: '7 + 2', ok: false }, { expr: '8 + 2', ok: true }, { expr: '6 + 3', ok: false }, { expr: '3 + 7', ok: true }] },
       wordProb: { text: 'Bình có 10 viên bi, Bình cho bạn 4 viên bi. Hỏi Bình còn lại bao nhiêu viên bi?', a: 10, op: '-', b: 4, res: 6 }
     }
-  ].map(x => ({ ...x, type: 'v2' }))
+  ].map(x => ({ ...x, type: 'v2' })),
+  // 10 NEW MATH EXAMS (21 - 30: MIX OF V1 & V2)
+  {
+    id: 21, type: 'v1',
+    count: [{ shape: 'apple', n: 7, col: '#ef4444' }, { shape: 'star', n: 6, col: '#facc15' }, { shape: 'circle', n: 10, col: '#38bdf8' }],
+    nums: [2, 9, 0, 7, 4], order: 'asc',
+    fillEqs: [
+      { pre: '3 + ', post: ' = 9', ans: 6 },
+      { pre: '', post: ' + 5 = 10', ans: 5 },
+      { pre: '8 - ', post: ' = 6', ans: 2 },
+      { pre: '', post: ' - 4 = 5', ans: 9 }
+    ],
+    geom: {
+      fig: 'house_1',
+      title: 'Quan sát ngôi nhà bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tam giác', ans: 1 },
+        { label: 'Hình tròn', ans: 2 },
+        { label: 'Hình vuông', ans: 1 },
+        { label: 'Hình chữ nhật', ans: 1 }
+      ]
+    },
+    calc2: [
+      { expr: '1 + 4 + 5', ans: 10 },
+      { expr: '10 - 5 + 3', ans: 8 },
+      { expr: '8 - 2 - 4', ans: 2 },
+      { expr: '5 + 4 - 6', ans: 3 }
+    ],
+    cmp: [
+      { l: '9', r: '6', ans: '>' },
+      { l: '3 + 5', r: '8', ans: '=' },
+      { l: '10 - 3', r: '6', ans: '>' },
+      { l: '4 + 2', r: '9 - 2', ans: '<' }
+    ],
+    picEq: { op: '+', a: 6, b: 4, res: 10, shape: 'apple', col: '#ef4444' },
+    makeNums: [2, 4, 6, 8, 10]
+  },
+  {
+    id: 22, type: 'v2',
+    bonds: [{ top: 9, left: 4, right: null, ans: 5 }, { top: 10, left: null, right: 3, ans: 7 }, { top: null, left: 6, right: 2, ans: 8 }],
+    tf: [{ text: 'Số liền trước của 10 là 9.', ans: 'Đ' }, { text: '3 + 6 = 8.', ans: 'S' }, { text: '7 - 5 = 2.', ans: 'Đ' }, { text: '8 + 0 = 0.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [2, 3, null, 5, null, 7], ans: [4, 6] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
+    spatial: {
+      items: [{ name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }],
+      qs: [
+        { q: 'Hình nào nằm ở giữa Quả táo và Ngôi sao?', opts: ['Quả táo', 'Hình vuông', 'Ngôi sao'], ans: 1 },
+        { q: 'Bên trái Hình vuông là hình nào?', opts: ['Quả táo', 'Hình vuông', 'Ngôi sao'], ans: 0 }
+      ]
+    },
+    pattern: { seq: ['star', 'circle', 'star', 'circle', 'star'], opts: ['circle', 'star', 'square'], ans: 0 },
+    chains: [{ start: 3, steps: [{ op: '+ 4', ans: 7 }, { op: '- 2', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 8, steps: [{ op: '- 3', ans: 5 }, { op: '+ 4', ans: 9 }, { op: '- 6', ans: 3 }] }],
+    targetPick: { target: 6, cards: [{ expr: '2 + 4', ok: true }, { expr: '10 - 4', ok: true }, { expr: '5 + 2', ok: false }, { expr: '9 - 3', ok: true }, { expr: '8 - 3', ok: false }, { expr: '6 + 0', ok: true }] },
+    wordProb: { text: 'Quang Đại có 4 chiếc ô tô đồ chơi, bố mua thêm cho con 5 chiếc nữa. Hỏi Quang Đại có tất cả bao nhiêu chiếc ô tô đồ chơi?', a: 4, op: '+', b: 5, res: 9 }
+  },
+  {
+    id: 23, type: 'v1',
+    count: [{ shape: 'flower', n: 8, col: '#ec4899' }, { shape: 'square', n: 4, col: '#22c55e' }, { shape: 'triangle', n: 9, col: '#f59e0b' }],
+    nums: [6, 1, 10, 3, 8], order: 'desc',
+    fillEqs: [
+      { pre: '6 + ', post: ' = 9', ans: 3 },
+      { pre: '', post: ' + 8 = 10', ans: 2 },
+      { pre: '7 - ', post: ' = 3', ans: 4 },
+      { pre: '', post: ' - 5 = 5', ans: 10 }
+    ],
+    geom: {
+      fig: 'train_1',
+      title: 'Quan sát đoàn tàu bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tròn', ans: 3 },
+        { label: 'Hình tam giác', ans: 1 },
+        { label: 'Hình vuông', ans: 1 },
+        { label: 'Hình chữ nhật', ans: 2 }
+      ]
+    },
+    calc2: [
+      { expr: '2 + 6 + 1', ans: 9 },
+      { expr: '9 - 4 + 5', ans: 10 },
+      { expr: '10 - 7 - 2', ans: 1 },
+      { expr: '4 + 4 - 3', ans: 5 }
+    ],
+    cmp: [
+      { l: '5', r: '8', ans: '<' },
+      { l: '6 + 2', r: '9', ans: '<' },
+      { l: '7 - 0', r: '7', ans: '=' },
+      { l: '5 + 3', r: '10 - 3', ans: '>' }
+    ],
+    picEq: { op: '-', a: 9, b: 3, res: 6, shape: 'star', col: '#facc15' },
+    makeNums: [1, 3, 4, 7, 10]
+  },
+  {
+    id: 24, type: 'v2',
+    bonds: [{ top: 8, left: 2, right: null, ans: 6 }, { top: 7, left: null, right: 4, ans: 3 }, { top: null, left: 5, right: 4, ans: 9 }],
+    tf: [{ text: '5 + 5 = 10.', ans: 'Đ' }, { text: '9 - 3 = 5.', ans: 'S' }, { text: '0 bé hơn 1.', ans: 'Đ' }, { text: '4 + 3 = 8.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [0, 1, null, 3, null, 5], ans: [2, 4] }, { label: 'Đếm ngược:', arr: [9, null, 7, 6, null, 4], ans: [8, 5] }],
+    spatial: {
+      items: [{ name: 'Hình tròn', shape: 'circle', col: '#14b8a6' }, { name: 'Tam giác', shape: 'triangle', col: '#f97316' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
+      qs: [
+        { q: 'Bên phải Tam giác là hình nào?', opts: ['Hình tròn', 'Tam giác', 'Bông hoa'], ans: 2 },
+        { q: 'Hình ở ngoài cùng bên trái là hình nào?', opts: ['Hình tròn', 'Tam giác', 'Bông hoa'], ans: 0 }
+      ]
+    },
+    pattern: { seq: ['square', 'circle', 'square', 'circle', 'square'], opts: ['triangle', 'circle', 'square'], ans: 1 },
+    chains: [{ start: 5, steps: [{ op: '+ 3', ans: 8 }, { op: '- 5', ans: 3 }, { op: '+ 6', ans: 9 }] }, { start: 10, steps: [{ op: '- 6', ans: 4 }, { op: '+ 4', ans: 8 }, { op: '- 2', ans: 6 }] }],
+    targetPick: { target: 9, cards: [{ expr: '5 + 4', ok: true }, { expr: '10 - 1', ok: true }, { expr: '6 + 2', ok: false }, { expr: '7 + 2', ok: true }, { expr: '4 + 4', ok: false }, { expr: '3 + 6', ok: true }] },
+    wordProb: { text: 'Trong rổ có 10 quả trứng, mẹ lấy 6 quả để rán. Hỏi trong rổ còn lại bao nhiêu quả trứng?', a: 10, op: '-', b: 6, res: 4 }
+  },
+  {
+    id: 25, type: 'v1',
+    count: [{ shape: 'diamond', n: 10, col: '#a855f7' }, { shape: 'apple', n: 5, col: '#ef4444' }, { shape: 'star', n: 7, col: '#facc15' }],
+    nums: [8, 2, 5, 10, 1], order: 'asc',
+    fillEqs: [
+      { pre: '7 + ', post: ' = 9', ans: 2 },
+      { pre: '', post: ' + 6 = 10', ans: 4 },
+      { pre: '9 - ', post: ' = 4', ans: 5 },
+      { pre: '', post: ' - 3 = 5', ans: 8 }
+    ],
+    geom: {
+      fig: 'robot_1',
+      title: 'Quan sát chú rô-bốt bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình vuông', ans: 1 },
+        { label: 'Hình tròn', ans: 2 },
+        { label: 'Hình tam giác', ans: 2 },
+        { label: 'Hình chữ nhật', ans: 3 }
+      ]
+    },
+    calc2: [
+      { expr: '3 + 3 + 4', ans: 10 },
+      { expr: '8 - 6 + 7', ans: 9 },
+      { expr: '9 - 3 - 4', ans: 2 },
+      { expr: '6 + 2 - 5', ans: 3 }
+    ],
+    cmp: [
+      { l: '10', r: '7', ans: '>' },
+      { l: '4 + 4', r: '8', ans: '=' },
+      { l: '9 - 6', r: '4', ans: '<' },
+      { l: '2 + 5', r: '10 - 3', ans: '=' }
+    ],
+    picEq: { op: '+', a: 7, b: 2, res: 9, shape: 'circle', col: '#38bdf8' },
+    makeNums: [2, 3, 5, 7, 9]
+  },
+  {
+    id: 26, type: 'v2',
+    bonds: [{ top: 10, left: 6, right: null, ans: 4 }, { top: 9, left: null, right: 7, ans: 2 }, { top: null, left: 3, right: 5, ans: 8 }],
+    tf: [{ text: 'Số liền sau của 5 là 6.', ans: 'Đ' }, { text: '10 - 4 = 5.', ans: 'S' }, { text: '6 + 4 = 10.', ans: 'Đ' }, { text: '7 - 2 = 4.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [4, null, 6, 7, null, 9], ans: [5, 8] }, { label: 'Đếm ngược:', arr: [8, 7, null, 5, null, 3], ans: [6, 4] }],
+    spatial: {
+      items: [{ name: 'Hình thoi', shape: 'diamond', col: '#a855f7' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }],
+      qs: [
+        { q: 'Hình nào nằm ở giữa Hình thoi và Quả táo?', opts: ['Hình thoi', 'Ngôi sao', 'Quả táo'], ans: 1 },
+        { q: 'Bên phải Ngôi sao là hình nào?', opts: ['Hình thoi', 'Ngôi sao', 'Quả táo'], ans: 2 }
+      ]
+    },
+    pattern: { seq: ['apple', 'apple', 'star', 'apple', 'apple'], opts: ['apple', 'star', 'circle'], ans: 1 },
+    chains: [{ start: 2, steps: [{ op: '+ 6', ans: 8 }, { op: '- 4', ans: 4 }, { op: '+ 6', ans: 10 }] }, { start: 9, steps: [{ op: '- 5', ans: 4 }, { op: '+ 3', ans: 7 }, { op: '- 4', ans: 3 }] }],
+    targetPick: { target: 8, cards: [{ expr: '4 + 4', ok: true }, { expr: '10 - 2', ok: true }, { expr: '5 + 2', ok: false }, { expr: '6 + 2', ok: true }, { expr: '9 - 2', ok: false }, { expr: '3 + 5', ok: true }] },
+    wordProb: { text: 'Trong vườn có 3 cây cam và 6 cây bưởi. Hỏi trong vườn có tất cả bao nhiêu cây cam và cây bưởi?', a: 3, op: '+', b: 6, res: 9 }
+  },
+  {
+    id: 27, type: 'v1',
+    count: [{ shape: 'circle', n: 8, col: '#0284c7' }, { shape: 'triangle', n: 5, col: '#16a34a' }, { shape: 'square', n: 9, col: '#ea580c' }],
+    nums: [3, 9, 4, 0, 7], order: 'desc',
+    fillEqs: [
+      { pre: '2 + ', post: ' = 9', ans: 7 },
+      { pre: '', post: ' + 7 = 10', ans: 3 },
+      { pre: '10 - ', post: ' = 8', ans: 2 },
+      { pre: '', post: ' - 5 = 2', ans: 7 }
+    ],
+    geom: {
+      fig: 'car_1',
+      title: 'Quan sát chiếc ô tô bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tròn', ans: 2 },
+        { label: 'Hình tam giác', ans: 1 },
+        { label: 'Hình vuông', ans: 2 },
+        { label: 'Hình chữ nhật', ans: 2 }
+      ]
+    },
+    calc2: [
+      { expr: '4 + 1 + 5', ans: 10 },
+      { expr: '7 - 3 + 5', ans: 9 },
+      { expr: '8 - 4 - 2', ans: 2 },
+      { expr: '5 + 3 - 6', ans: 2 }
+    ],
+    cmp: [
+      { l: '6', r: '10', ans: '<' },
+      { l: '7 + 3', r: '10', ans: '=' },
+      { l: '8 - 5', r: '2', ans: '>' },
+      { l: '3 + 4', r: '9 - 1', ans: '<' }
+    ],
+    picEq: { op: '-', a: 8, b: 5, res: 3, shape: 'apple', col: '#ef4444' },
+    makeNums: [1, 4, 5, 6, 10]
+  },
+  {
+    id: 28, type: 'v2',
+    bonds: [{ top: 7, left: 5, right: null, ans: 2 }, { top: 10, left: null, right: 8, ans: 2 }, { top: null, left: 4, right: 6, ans: 10 }],
+    tf: [{ text: '9 - 0 = 9.', ans: 'Đ' }, { text: '2 + 5 = 8.', ans: 'S' }, { text: '10 lớn hơn 8.', ans: 'Đ' }, { text: '6 - 3 = 2.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [3, 4, null, 6, null, 8], ans: [5, 7] }, { label: 'Đếm ngược:', arr: [7, null, 5, 4, null, 2], ans: [6, 3] }],
+    spatial: {
+      items: [{ name: 'Bông hoa', shape: 'flower', col: '#ec4899' }, { name: 'Hình tròn', shape: 'circle', col: '#38bdf8' }, { name: 'Tam giác', shape: 'triangle', col: '#22c55e' }],
+      qs: [
+        { q: 'Bên trái Hình tròn là hình nào?', opts: ['Bông hoa', 'Hình tròn', 'Tam giác'], ans: 0 },
+        { q: 'Hình ở ngoài cùng bên phải là hình nào?', opts: ['Bông hoa', 'Hình tròn', 'Tam giác'], ans: 2 }
+      ]
+    },
+    pattern: { seq: ['triangle', 'circle', 'triangle', 'circle', 'triangle'], opts: ['triangle', 'square', 'circle'], ans: 2 },
+    chains: [{ start: 6, steps: [{ op: '- 3', ans: 3 }, { op: '+ 5', ans: 8 }, { op: '+ 2', ans: 10 }] }, { start: 7, steps: [{ op: '+ 2', ans: 9 }, { op: '- 6', ans: 3 }, { op: '+ 4', ans: 7 }] }],
+    targetPick: { target: 7, cards: [{ expr: '5 + 2', ok: true }, { expr: '10 - 3', ok: true }, { expr: '4 + 4', ok: false }, { expr: '9 - 2', ok: true }, { expr: '8 - 2', ok: false }, { expr: '6 + 1', ok: true }] },
+    wordProb: { text: 'Trên sân có 9 con gà đang ăn thóc, sau đó 5 con gà chạy vào chuồng. Hỏi trên sân còn lại bao nhiêu con gà?', a: 9, op: '-', b: 5, res: 4 }
+  },
+  {
+    id: 29, type: 'v1',
+    count: [{ shape: 'star', n: 10, col: '#facc15' }, { shape: 'flower', n: 6, col: '#ec4899' }, { shape: 'diamond', n: 8, col: '#0d9488' }],
+    nums: [9, 1, 6, 3, 10], order: 'asc',
+    fillEqs: [
+      { pre: '5 + ', post: ' = 9', ans: 4 },
+      { pre: '', post: ' + 9 = 10', ans: 1 },
+      { pre: '8 - ', post: ' = 2', ans: 6 },
+      { pre: '', post: ' - 3 = 7', ans: 10 }
+    ],
+    geom: {
+      fig: 'blocks_1',
+      title: 'Quan sát các khối hình bên và điền số thích hợp:',
+      fields: [
+        { label: 'Khối lập phương', ans: 3 },
+        { label: 'Khối hộp chữ nhật', ans: 2 }
+      ]
+    },
+    calc2: [
+      { expr: '2 + 2 + 5', ans: 9 },
+      { expr: '10 - 4 + 3', ans: 9 },
+      { expr: '9 - 5 - 3', ans: 1 },
+      { expr: '7 + 3 - 4', ans: 6 }
+    ],
+    cmp: [
+      { l: '8', r: '8', ans: '=' },
+      { l: '5 + 3', r: '9', ans: '<' },
+      { l: '10 - 7', r: '3', ans: '=' },
+      { l: '4 + 5', r: '10 - 2', ans: '>' }
+    ],
+    picEq: { op: '+', a: 4, b: 6, res: 10, shape: 'square', col: '#22c55e' },
+    makeNums: [2, 5, 7, 3, 10]
+  },
+  {
+    id: 30, type: 'v2',
+    bonds: [{ top: 9, left: 3, right: null, ans: 6 }, { top: 8, left: null, right: 5, ans: 3 }, { top: null, left: 2, right: 8, ans: 10 }],
+    tf: [{ text: 'Số liền trước của 8 là 7.', ans: 'Đ' }, { text: '4 + 5 = 9.', ans: 'Đ' }, { text: '10 - 8 = 3.', ans: 'S' }, { text: '3 + 0 = 0.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [5, null, 7, 8, null, 10], ans: [6, 9] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
+    spatial: {
+      items: [{ name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
+      qs: [
+        { q: 'Quả táo nằm ở giữa hai hình nào?', opts: ['Hình vuông và Bông hoa', 'Chỉ Hình vuông', 'Chỉ Bông hoa'], ans: 0 },
+        { q: 'Bên phải Quả táo là hình nào?', opts: ['Hình vuông', 'Quả táo', 'Bông hoa'], ans: 2 }
+      ]
+    },
+    pattern: { seq: ['diamond', 'square', 'diamond', 'square', 'diamond'], opts: ['square', 'diamond', 'circle'], ans: 0 },
+    chains: [{ start: 4, steps: [{ op: '+ 5', ans: 9 }, { op: '- 4', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 10, steps: [{ op: '- 7', ans: 3 }, { op: '+ 6', ans: 9 }, { op: '- 3', ans: 6 }] }],
+    targetPick: { target: 10, cards: [{ expr: '5 + 5', ok: true }, { expr: '8 + 2', ok: true }, { expr: '6 + 3', ok: false }, { expr: '9 + 1', ok: true }, { expr: '7 + 2', ok: false }, { expr: '4 + 6', ok: true }] },
+    wordProb: { text: 'Bé hái được 7 bông hoa cúc và 3 bông hoa hồng. Hỏi bé hái được tất cả bao nhiêu bông hoa?', a: 7, op: '+', b: 3, res: 10 }
+  }
 ];
 
 /* ============================================================================
@@ -2216,7 +2522,388 @@ const VIET_EXAMS = [
       punct: [{ text: 'Con vẽ bức tranh này đẹp quá', ans: '.' }, { text: 'Con thích vẽ cảnh gì nhất', ans: '?' }],
       scramble: { words: ['Quang Đại', 'học', 'rất', 'chăm', 'ngoan'], ans: ['quang đại học rất chăm ngoan'] }
     }
-  ].map(x => ({ ...x, type: 'v2' }))
+  ].map(x => ({ ...x, type: 'v2' })),
+  // 10 NEW VIETNAMESE EXAMS (21 - 30: MIX OF V1 & V2)
+  {
+    id: 21, type: 'v1',
+    vowels: ['ươm', 'ướp', 'ươc', 'ươt', 'iêu', 'yêu', 'oan', 'oai', 'uyên', 'uân'],
+    words: ['mèo mướp', 'con bướm', 'cánh diều', 'ngoan ngoãn', 'mùa xuân', 'thuyền buồm'],
+    passageTitle: 'Chú mèo mướp',
+    passage: 'Nhà bà ngoại có nuôi một chú mèo mướp rất đáng yêu. Bộ lông chú có vằn xám mềm mịn, đôi mắt tròn xoe sáng long lanh. Hằng ngày, mèo mướp thích nằm sưởi nắng ngoài hiên nhà và rất giỏi rình bắt chuột.',
+    q1: { q: 'Bộ lông của chú mèo mướp như thế nào?', opts: ['Có vằn xám mềm mịn', 'Màu vàng óng', 'Màu đen tuyền'], ans: 0 },
+    q2: { q: 'Hằng ngày, mèo mướp thích làm gì ngoài hiên nhà?', opts: ['Chạy đuổi bướm', 'Nằm sưởi nắng', 'Nằm ăn cá'], ans: 1 },
+    findVowel: { v: 'ướp', ans: ['mướp'] },
+    rule: {
+      prompt: 'Chọn ng hoặc ngh điền vào chỗ chấm:',
+      choices: ['ng', 'ngh'],
+      items: [
+        { pre: '', post: 'ôi sao', ans: 'ng' },
+        { pre: 'con ', post: 'é', ans: 'ngh' },
+        { pre: '', post: 'e kể chuyện', ans: 'ngh' },
+        { pre: '', post: 'ọn cỏ', ans: 'ng' }
+      ]
+    },
+    picVowels: {
+      choices: ['ao', 'oa', 'en', 'ach'],
+      items: [
+        { icon: 'tao', pre: 'quả t', post: '', ans: 'ao' },
+        { icon: 'hoa', pre: 'bông h', post: '', ans: 'oa' },
+        { icon: 'den', pre: 'đ', post: ' pin', ans: 'en' },
+        { icon: 'sach', pre: 'quyển s', post: '', ans: 'ach' }
+      ]
+    },
+    dictVowels: ['ươm', 'ướp', 'ươc', 'ươt', 'iêu', 'oan', 'oai', 'uân', 'uyên', 'anh'],
+    dictWords: ['mèo mướp', 'sưởi nắng', 'hiên nhà', 'bắt chuột', 'ngoan ngoãn', 'quả xoài', 'cánh diều', 'mùa xuân', 'bầu trời', 'bông hoa'],
+    match: [
+      { icon: 'tao', word: 'quả táo' },
+      { icon: 'hoa', word: 'bông hoa' },
+      { icon: 'den', word: 'đèn pin' },
+      { icon: 'sach', word: 'quyển sách' }
+    ],
+    copyText: 'Mèo mướp nhà bà rất ngoan. Chú nằm sưởi nắng trên thềm gạch sạch sẽ.',
+    fill: {
+      bank: ['mềm mịn', 'nhanh nhẹn', 'long lanh'],
+      sents: [
+        { pre: 'Đôi mắt chú mèo tròn xoe, sáng ', post: '.', ans: 'long lanh' },
+        { pre: 'Bộ lông mèo mướp thật ', post: '.', ans: 'mềm mịn' }
+      ]
+    },
+    scrambles: [
+      { words: ['bắt', 'mèo', 'rất', 'chuột', 'giỏi'], ans: ['mèo bắt chuột rất giỏi'] },
+      { words: ['ngoài', 'mèo', 'sưởi', 'hiên', 'nắng'], ans: ['mèo sưởi nắng ngoài hiên'] }
+    ]
+  },
+  {
+    id: 22, type: 'v2',
+    vowels: ['ach', 'êch', 'ich', 'anh', 'ênh', 'inh'],
+    words: ['cặp sách', 'ngay ngắn', 'tờ lịch', 'bình minh'],
+    sentence: 'Mỗi sáng đi học, bé kiểm tra sách vở thật cẩn thận.',
+    passageTitle: 'Chiếc cặp sách mới',
+    passage: 'Đầu năm học lớp 1, mẹ mua cho Quang Đại một chiếc cặp sách màu xanh da trời. Trên nắp cặp có in hình chú rô-bốt rất ngộ nghĩnh. Hằng tối, sau khi học xong, Đại xếp sách vở ngay ngắn vào cặp rồi mới đi ngủ.',
+    q1: { q: 'Chiếc cặp sách của Quang Đại có màu gì?', opts: ['Màu đỏ tươi', 'Màu xanh da trời', 'Màu vàng cam'], ans: 1 },
+    q2: { q: 'Sau khi học xong, Quang Đại làm gì?', opts: ['Đi xem ti vi ngay', 'Xếp sách vở ngay ngắn vào cặp', 'Để sách vở trên bàn'], ans: 1 },
+    tf: [{ text: 'Trên nắp cặp có in hình chú rô-bốt ngộ nghĩnh.', ans: 'Đ' }, { text: 'Chiếc cặp sách là do ông nội mua tặng.', ans: 'S' }],
+    rhymeHunt: { rhyme: 'ach', words: [{ w: 'sách', ok: true }, { w: 'gạch', ok: true }, { w: 'xanh', ok: false }, { w: 'sạch', ok: true }, { w: 'lịch', ok: false }, { w: 'bạch', ok: true }] },
+    ortho: { prompt: 'Phân biệt tr hay ch:', choices: ['tr', 'ch'], items: [{ pre: 'quyển ', post: 'uyện', ans: 'tr' }, { pre: 'cái ', post: 'ăn', ans: 'ch' }, { pre: 'con ', post: 'âu', ans: 'tr' }, { pre: 'bút ', post: 'ì', ans: 'ch' }] },
+    dictVowels: ['ach', 'êch', 'ich', 'anh', 'inh', 'ương'],
+    dictWords: ['cặp sách', 'rô-bốt', 'ngộ nghĩnh', 'ngay ngắn', 'xanh biếc', 'chăm ngoan'],
+    riddles: [
+      { q: 'Thân vuông chứa sách chứa vở, theo em đến lớp mỗi ngày là ai?', opts: ['Cặp sách', 'Hộp bút', 'Thước kẻ'], ans: 0 },
+      { q: 'Con gì sống ở dưới ao, có tiếng kêu "ộp ộp" sau mỗi cơn mưa?', opts: ['Con cá', 'Con ếch', 'Con cua'], ans: 1 }
+    ],
+    sentMatch: [
+      { left: 'Chiếc cặp sách', right: 'có màu xanh da trời rất đẹp.' },
+      { left: 'Bé Quang Đại', right: 'xếp sách vở ngay ngắn mỗi tối.' },
+      { left: 'Cô giáo khen', right: 'cả lớp giữ gìn đồ dùng sạch đẹp.' }
+    ],
+    spellPick: [{ opts: ['cặp sách', 'cặp sắt'], ans: 0 }, { opts: ['ngay ngắn', 'ngay ngắng'], ans: 0 }, { opts: ['truyện tranh', 'chuyện chanh'], ans: 0 }],
+    punct: [{ text: 'Chiếc cặp mới của con đẹp quá', ans: '.' }, { text: 'Con đã xếp đủ sách vở chưa', ans: '?' }],
+    scramble: { words: ['bé', 'giữ', 'gìn', 'sách', 'vở', 'sạch đẹp'], ans: ['bé giữ gìn sách vở sạch đẹp'] }
+  },
+  {
+    id: 23, type: 'v1',
+    vowels: ['ươn', 'ương', 'uôn', 'uông', 'iên', 'iêng', 'ang', 'ăng', 'ong', 'ông'],
+    words: ['khu vườn', 'hoa hướng dương', 'chuồn chuồn', 'cánh đồng', 'bãi biển', 'dòng sông'],
+    passageTitle: 'Vườn hoa trước ngõ',
+    passage: 'Trước ngõ nhà em có một mảnh vườn trồng rất nhiều hoa. Nào là hoa hồng đỏ thắm, hoa cúc vàng tươi và cả khóm hoa mười giờ rực rỡ. Mỗi sáng, đàn ong bướm rập rờn bay đến hút mật làm khu vườn thêm vui nhộn.',
+    q1: { q: 'Trong vườn trước ngõ trồng những loài hoa nào?', opts: ['Hoa hồng, hoa cúc và hoa mười giờ', 'Hoa sen và hoa súng', 'Hoa đào và hoa mai'], ans: 0 },
+    q2: { q: 'Mỗi sáng, đàn ong bướm bay đến khu vườn để làm gì?', opts: ['Để ngủ', 'Để hút mật', 'Để làm tổ'], ans: 1 },
+    findVowel: { v: 'ươn', ans: ['vườn'] },
+    rule: {
+      prompt: 'Chọn g hoặc gh điền vào chỗ chấm:',
+      choices: ['g', 'gh'],
+      items: [
+        { pre: 'con ', post: 'à trống', ans: 'g' },
+        { pre: '', post: 'ế mây', ans: 'gh' },
+        { pre: '', post: 'hi bài', ans: 'gh' },
+        { pre: 'quả ', post: 'ấc', ans: 'g' }
+      ]
+    },
+    picVowels: {
+      choices: ['ao', 'ây', 'on', 'am'],
+      items: [
+        { icon: 'sao', pre: 'ngôi s', post: '', ans: 'ao' },
+        { icon: 'may', pre: 'đám m', post: '', ans: 'ây' },
+        { icon: 'non', pre: 'cái n', post: '', ans: 'on' },
+        { icon: 'cam', pre: 'quả c', post: '', ans: 'am' }
+      ]
+    },
+    dictVowels: ['ươn', 'ương', 'uôn', 'iên', 'ang', 'ăng', 'ong', 'ông', 'ơi', 'ui'],
+    dictWords: ['vườn hoa', 'hoa hồng', 'hoa cúc', 'vàng tươi', 'ong bướm', 'hút mật', 'rực rỡ', 'vui nhộn', 'buổi sáng', 'trước ngõ'],
+    match: [
+      { icon: 'sao', word: 'ngôi sao' },
+      { icon: 'may', word: 'đám mây' },
+      { icon: 'non', word: 'cái nón' },
+      { icon: 'cam', word: 'quả cam' }
+    ],
+    copyText: 'Vườn hoa trước ngõ nở rực rỡ. Đàn ong chăm chỉ bay đi tìm mật ngọt.',
+    fill: {
+      bank: ['rực rỡ', 'chăm chỉ', 'thơm ngát'],
+      sents: [
+        { pre: 'Khóm hoa mười giờ nở ', post: ' dưới nắng sớm.', ans: 'rực rỡ' },
+        { pre: 'Những chú ong ', post: ' bay đi hút mật hoa.', ans: 'chăm chỉ' }
+      ]
+    },
+    scrambles: [
+      { words: ['ong', 'đàn', 'hoa', 'hút', 'mật'], ans: ['đàn ong hút mật hoa'] },
+      { words: ['tưới', 'em', 'sáng', 'hoa', 'sớm'], ans: ['sáng sớm em tưới hoa', 'em tưới hoa sáng sớm'] }
+    ]
+  },
+  {
+    id: 24, type: 'v2',
+    vowels: ['ăng', 'âng', 'ung', 'ưng', 'at', 'ăt'],
+    words: ['thỏ trắng', 'măng non', 'bánh chưng', 'mặt trăng'],
+    sentence: 'Chú thỏ trắng nhảy nhót vui vẻ trên bãi cỏ xanh mướt.',
+    passageTitle: 'Chú thỏ trắng',
+    passage: 'Bé Na có nuôi một chú thỏ trắng muốt. Đôi tai chú dài dựng đứng, đôi mắt đỏ hồng như hai hạt ngọc. Món ăn yêu thích của thỏ trắng là củ cà rốt giòn tan và lá rau cải xanh non.',
+    q1: { q: 'Đôi mắt của chú thỏ trắng có màu gì?', opts: ['Màu xanh biếc', 'Màu đỏ hồng', 'Màu đen láy'], ans: 1 },
+    q2: { q: 'Thỏ trắng thích ăn món gì nhất?', opts: ['Củ cà rốt và lá rau cải', 'Hạt thóc và ngô', 'Cá rán và cơm'], ans: 0 },
+    tf: [{ text: 'Đôi tai của chú thỏ trắng rất ngắn.', ans: 'S' }, { text: 'Củ cà rốt giòn tan là món ăn thỏ yêu thích.', ans: 'Đ' }],
+    rhymeHunt: { rhyme: 'ăng', words: [{ w: 'trắng', ok: true }, { w: 'nắng', ok: true }, { w: 'vàng', ok: false }, { w: 'măng', ok: true }, { w: 'bông', ok: false }, { w: 'tặng', ok: true }] },
+    ortho: { prompt: 'Phân biệt s hay x:', choices: ['s', 'x'], items: [{ pre: 'con ', post: 'óc', ans: 's' }, { pre: 'màu ', post: 'anh', ans: 'x' }, { pre: 'cây ', post: 'en', ans: 's' }, { pre: 'bánh ', post: 'èo', ans: 'x' }] },
+    dictVowels: ['ăng', 'âng', 'ung', 'ưng', 'ôt', 'ơi'],
+    dictWords: ['thỏ trắng', 'trắng muốt', 'dựng đứng', 'hạt ngọc', 'cà rốt', 'giòn tan'],
+    riddles: [
+      { q: 'Củ gì màu cam tươi, mọc dưới lòng đất, chú thỏ trắng rất thích ăn?', opts: ['Củ cà rốt', 'Củ khoai tây', 'Củ cải trắng'], ans: 0 },
+      { q: 'Con gì có cái vòi dài, tai to như cái quạt, sống ở trong rừng?', opts: ['Con hươu', 'Con voi', 'Con gấu'], ans: 1 }
+    ],
+    sentMatch: [
+      { left: 'Chú thỏ trắng', right: 'có đôi tai dài dựng đứng.' },
+      { left: 'Bé Na', right: 'cho thỏ ăn củ cà rốt giòn tan.' },
+      { left: 'Dưới ánh trăng,', right: 'cảnh vật thật yên bình.' }
+    ],
+    spellPick: [{ opts: ['trắng muốt', 'chắng muốt'], ans: 0 }, { opts: ['cà rốt', 'cà dốt'], ans: 0 }, { opts: ['xanh non', 'sanh non'], ans: 0 }],
+    punct: [{ text: 'Chú thỏ trắng thích ăn gì', ans: '?' }, { text: 'Đôi mắt thỏ đỏ hồng như hạt ngọc', ans: '.' }],
+    scramble: { words: ['thỏ', 'trắng', 'rất', 'thích', 'ăn', 'cà rốt'], ans: ['thỏ trắng rất thích ăn cà rốt'] }
+  },
+  {
+    id: 25, type: 'v1',
+    vowels: ['ươi', 'ươu', 'uôi', 'uôm', 'eo', 'au', 'âu', 'êu', 'iu', 'ưu'],
+    words: ['xanh tươi', 'hươu sao', 'buổi chiều', 'con trâu', 'lạnh lẽo', 'cừu non'],
+    passageTitle: 'Cơn mưa mùa hạ',
+    passage: 'Trưa mùa hạ trời oi bức, bỗng mây đen kéo đến đầy trời. Rồi những hạt mưa rào thi nhau rơi lộp độp xuống mái ngói. Sau cơn mưa, bầu trời trong xanh trở lại, cây cối được tắm mát trở nên xanh tươi mơn mởn.',
+    q1: { q: 'Trước khi mưa xuống, trên bầu trời xuất hiện điều gì?', opts: ['Cầu vồng bảy sắc', 'Mây đen kéo đến đầy trời', 'Trăng và sao'], ans: 1 },
+    q2: { q: 'Sau cơn mưa, cây cối trông như thế nào?', opts: ['Xanh tươi mơn mởn', 'Khô héo', 'Rụng hết lá'], ans: 0 },
+    findVowel: { v: 'ươi', ans: ['tươi'] },
+    rule: {
+      prompt: 'Chọn c hoặc k điền vào chỗ chấm:',
+      choices: ['c', 'k'],
+      items: [
+        { pre: 'con ', post: 'iến', ans: 'k' },
+        { pre: '', post: 'ơn mưa', ans: 'c' },
+        { pre: 'thước ', post: 'ẻ', ans: 'k' },
+        { pre: '', post: 'ầu vồng', ans: 'c' }
+      ]
+    },
+    picVowels: {
+      choices: ['ơi', 'ui', 'ôc', 'eo'],
+      items: [
+        { icon: 'troi', pre: 'mặt tr', post: '', ans: 'ơi' },
+        { icon: 'nui', pre: 'ngọn n', post: '', ans: 'ui' },
+        { icon: 'coc', pre: 'cái c', post: '', ans: 'ôc' },
+        { icon: 'keo', pre: 'cái k', post: '', ans: 'eo' }
+      ]
+    },
+    dictVowels: ['ươi', 'ươu', 'uôi', 'eo', 'ao', 'au', 'âu', 'êu', 'iu', 'ưu'],
+    dictWords: ['mưa rào', 'mây đen', 'lộp độp', 'mái ngói', 'tắm mát', 'xanh tươi', 'mùa hạ', 'cầu vồng', 'giọt nước', 'trong xanh'],
+    match: [
+      { icon: 'troi', word: 'mặt trời' },
+      { icon: 'nui', word: 'ngọn núi' },
+      { icon: 'coc', word: 'cái cốc' },
+      { icon: 'keo', word: 'cái kẹo' }
+    ],
+    copyText: 'Cơn mưa mùa hạ rơi lộp độp. Cây cối trong vườn xanh tươi hẳn lên.',
+    fill: {
+      bank: ['lộp độp', 'mát mẻ', 'oi bức'],
+      sents: [
+        { pre: 'Hạt mưa rơi ', post: ' trên tàu lá chuối.', ans: 'lộp độp' },
+        { pre: 'Sau cơn mưa, không khí thật ', post: '.', ans: 'mát mẻ' }
+      ]
+    },
+    scrambles: [
+      { words: ['rơi', 'hạt', 'mưa', 'mái', 'xuống', 'ngói'], ans: ['hạt mưa rơi xuống mái ngói'] },
+      { words: ['cây', 'tươi', 'cối', 'xanh', 'sau', 'mưa'], ans: ['sau mưa cây cối xanh tươi', 'cây cối xanh tươi sau mưa'] }
+    ]
+  },
+  {
+    id: 26, type: 'v2',
+    vowels: ['ong', 'ông', 'ang', 'ăng', 'ôm', 'ơm'],
+    words: ['cánh đồng', 'dòng sông', 'mùi thơm', 'cốm mới'],
+    sentence: 'Hương lúa chín thơm ngát tỏa khắp cánh đồng quê ngoại.',
+    passageTitle: 'Cánh đồng quê ngoại',
+    passage: 'Mỗi dịp về quê ngoại, em thích nhất là được ra thăm cánh đồng lúa. Những bông lúa trĩu hạt uốn cong như chiếc lưỡi liềm. Từng đàn cò trắng bay rập rờn trên nền trời xanh thẳm thật yên bình.',
+    q1: { q: 'Những bông lúa trĩu hạt được ví như vật gì?', opts: ['Chiếc lưỡi liềm', 'Ngọn nến vàng', 'Cánh diều giấy'], ans: 0 },
+    q2: { q: 'Loài chim nào bay rập rờn trên bầu trời cánh đồng?', opts: ['Đàn chim sẻ', 'Đàn cò trắng', 'Đàn chim sâu'], ans: 1 },
+    tf: [{ text: 'Cánh đồng lúa ở quê ngoại trông thật yên bình.', ans: 'Đ' }, { text: 'Bông lúa vẫn còn xanh chưa có hạt.', ans: 'S' }],
+    rhymeHunt: { rhyme: 'ông', words: [{ w: 'đồng', ok: true }, { w: 'sông', ok: true }, { w: 'bông', ok: true }, { w: 'nóng', ok: false }, { w: 'cổng', ok: true }, { w: 'vòng', ok: false }] },
+    ortho: { prompt: 'Phân biệt l hay n:', choices: ['l', 'n'], items: [{ pre: 'bông ', post: 'úa', ans: 'l' }, { pre: 'cái ', post: 'ón', ans: 'n' }, { pre: '', post: 'ưỡi liềm', ans: 'l' }, { pre: '', post: 'ền trời', ans: 'n' }] },
+    dictVowels: ['ông', 'ong', 'ơm', 'ôm', 'iêm', 'iêt'],
+    dictWords: ['cánh đồng', 'bông lúa', 'trĩu hạt', 'cò trắng', 'yên bình', 'quê ngoại'],
+    riddles: [
+      { q: 'Con gì cổ dài mỏ nhọn, lông trắng muốt, hay đứng một chân trên ruộng lúa?', opts: ['Con cò', 'Con vịt', 'Con gà'], ans: 0 },
+      { q: 'Hạt gì nhỏ bé trắng ngần, nấu thành cơm dẻo nuôi em lớn khôn?', opts: ['Hạt gạo', 'Hạt đỗ', 'Hạt lạc'], ans: 0 }
+    ],
+    sentMatch: [
+      { left: 'Những bông lúa chín', right: 'uốn cong trĩu hạt.' },
+      { left: 'Đàn cò trắng', right: 'chao liệng trên nền trời xanh.' },
+      { left: 'Em rất thích', right: 'được về quê thăm ông bà ngoại.' }
+    ],
+    spellPick: [{ opts: ['bông lúa', 'bông núa'], ans: 0 }, { opts: ['yên bình', 'iên bình'], ans: 0 }, { opts: ['trĩu hạt', 'chĩu hạt'], ans: 0 }],
+    punct: [{ text: 'Cánh đồng quê ngoại thật rộng lớn', ans: '.' }, { text: 'Con đã từng đi thăm cánh đồng lúa chưa', ans: '?' }],
+    scramble: { words: ['đàn', 'cò', 'trắng', 'bay', 'trên', 'cánh đồng'], ans: ['đàn cò trắng bay trên cánh đồng'] }
+  },
+  {
+    id: 27, type: 'v1',
+    vowels: ['oan', 'oăn', 'oat', 'oai', 'uê', 'uy', 'uân', 'uyên', 'uyêt', 'oa'],
+    words: ['ngoan ngoãn', 'tóc xoăn', 'hoạt hình', 'quả xoài', 'hoa huệ', 'tàu thủy'],
+    passageTitle: 'Đôi bàn tay ngoan',
+    passage: 'Bé Quang Đại có đôi bàn tay nhỏ nhắn nhưng rất khéo léo. Đôi tay ấy giúp mẹ nhặt rau, lau bàn và tưới những chậu hoa nhỏ ngoài ban công. Khi vào bàn học, đôi tay lại nắn nót viết từng dòng chữ thẳng hàng, sạch đẹp.',
+    q1: { q: 'Đôi bàn tay của bé Quang Đại đã giúp mẹ làm gì?', opts: ['Nhặt rau, lau bàn và tưới hoa', 'Rửa xe máy', 'Đi chợ mua cá'], ans: 0 },
+    q2: { q: 'Khi vào bàn học, đôi tay bé làm việc gì?', opts: ['Gấp máy bay giấy', 'Nắn nót viết từng dòng chữ thẳng hàng', 'Xếp lego'], ans: 1 },
+    findVowel: { v: 'oan', ans: ['ngoan'] },
+    rule: {
+      prompt: 'Chọn ng hoặc ngh điền vào chỗ chấm:',
+      choices: ['ng', 'ngh'],
+      items: [
+        { pre: '', post: 'oan ngoãn', ans: 'ng' },
+        { pre: 'suy ', post: 'ĩ', ans: 'ngh' },
+        { pre: '', post: 'ỉ trưa', ans: 'ngh' },
+        { pre: 'ngọt ', post: 'ào', ans: 'ng' }
+      ]
+    },
+    picVowels: {
+      choices: ['an', 'ong', 'ây', 'uyên'],
+      items: [
+        { icon: 'ban', pre: 'cái b', post: '', ans: 'an' },
+        { icon: 'bong', pre: 'quả b', post: '', ans: 'ong' },
+        { icon: 'cay', pre: 'cái c', post: '', ans: 'ây' },
+        { icon: 'thuyen', pre: 'con th', post: '', ans: 'uyên' }
+      ]
+    },
+    dictVowels: ['oan', 'oăn', 'oat', 'oai', 'uê', 'uy', 'uân', 'uyên', 'oa', 'oe'],
+    dictWords: ['bàn tay', 'khéo léo', 'nhặt rau', 'ban công', 'nắn nót', 'thẳng hàng', 'sạch đẹp', 'ngoan ngoãn', 'quả xoài', 'hoa huệ'],
+    match: [
+      { icon: 'ban', word: 'cái bàn' },
+      { icon: 'bong', word: 'quả bóng' },
+      { icon: 'cay', word: 'cái cây' },
+      { icon: 'thuyen', word: 'con thuyền' }
+    ],
+    copyText: 'Đôi bàn tay bé tuy nhỏ nhưng làm được rất nhiều việc có ích.',
+    fill: {
+      bank: ['khéo léo', 'thẳng hàng', 'chăm chỉ'],
+      sents: [
+        { pre: 'Quang Đại viết chữ rất ', post: ' và ngay ngắn.', ans: 'thẳng hàng' },
+        { pre: 'Đôi bàn tay của bé thật ', post: '.', ans: 'khéo léo' }
+      ]
+    },
+    scrambles: [
+      { words: ['nhặt', 'bé', 'giúp', 'mẹ', 'rau'], ans: ['bé giúp mẹ nhặt rau'] },
+      { words: ['viết', 'em', 'chữ', 'nắn nót', 'từng', 'dòng'], ans: ['em nắn nót viết từng dòng chữ'] }
+    ]
+  },
+  {
+    id: 28, type: 'v2',
+    vowels: ['iên', 'iêp', 'iêc', 'iêng', 'iêm', 'yên'],
+    words: ['công viên', 'bữa tiệc', 'bình yên', 'tấm thiệp'],
+    sentence: 'Chủ nhật, cả gia đình em cùng nhau đi dạo ở công viên.',
+    passageTitle: 'Chuyến đi công viên',
+    passage: 'Sáng chủ nhật, trời nắng dịu nhẹ, bố mẹ đưa hai anh em đi chơi công viên. Trong công viên có hàng cây xanh rợp bóng mát và hồ nước trong veo. Hai anh em thích nhất là trò chơi cầu trượt và đạp vịt trên hồ.',
+    q1: { q: 'Cả nhà đi chơi công viên vào thời điểm nào?', opts: ['Chiều thứ bảy', 'Sáng chủ nhật', 'Tối thứ sáu'], ans: 1 },
+    q2: { q: 'Hai anh em thích nhất những trò chơi nào?', opts: ['Xích đu và bập bênh', 'Cầu trượt và đạp vịt trên hồ', 'Đá bóng và nhảy dây'], ans: 1 },
+    tf: [{ text: 'Trong công viên có hồ nước trong veo.', ans: 'Đ' }, { text: 'Hôm đó trời mưa rất to.', ans: 'S' }],
+    rhymeHunt: { rhyme: 'iên', words: [{ w: 'viên', ok: true }, { w: 'biển', ok: true }, { w: 'tiên', ok: true }, { w: 'yến', ok: false }, { w: 'hiền', ok: true }, { w: 'tiệc', ok: false }] },
+    ortho: { prompt: 'Phân biệt d hay gi:', choices: ['d', 'gi'], items: [{ pre: '', post: 'ịu nhẹ', ans: 'd' }, { pre: '', post: 'ia đình', ans: 'gi' }, { pre: 'cánh ', post: 'iều', ans: 'd' }, { pre: '', post: 'ó mát', ans: 'gi' }] },
+    dictVowels: ['iên', 'iêc', 'iêp', 'yên', 'ươt', 'uôc'],
+    dictWords: ['công viên', 'dịu nhẹ', 'bóng mát', 'trong veo', 'cầu trượt', 'đạp vịt'],
+    riddles: [
+      { q: 'Nơi nào có nhiều cây xanh, cầu trượt, xích đu cho các bạn nhỏ vui chơi cuối tuần?', opts: ['Công viên', 'Bệnh viện', 'Nhà ga'], ans: 0 },
+      { q: 'Con gì biết hót líu lo, xây tổ trên cành cây cao và bắt sâu bảo vệ lá?', opts: ['Con chim sâu', 'Con mèo', 'Con rùa'], ans: 0 }
+    ],
+    sentMatch: [
+      { left: 'Sáng chủ nhật,', right: 'bố mẹ đưa em đi công viên.' },
+      { left: 'Hàng cây xanh', right: 'tỏa bóng mát khắp lối đi.' },
+      { left: 'Hai anh em', right: 'chơi cầu trượt rất vui vẻ.' }
+    ],
+    spellPick: [{ opts: ['công viên', 'công yên'], ans: 0 }, { opts: ['gia đình', 'da đình'], ans: 0 }, { opts: ['cầu trượt', 'cầu chượt'], ans: 0 }],
+    punct: [{ text: 'Cuối tuần con muốn đi chơi ở đâu', ans: '?' }, { text: 'Hồ nước trong công viên thật trong xanh', ans: '.' }],
+    scramble: { words: ['bố', 'mẹ', 'đưa', 'em', 'đi', 'công viên'], ans: ['bố mẹ đưa em đi công viên'] }
+  },
+  {
+    id: 29, type: 'v1',
+    vowels: ['ao', 'eo', 'ai', 'ay', 'ây', 'oi', 'ôi', 'ơi', 'an', 'ăn'],
+    words: ['đèn ông sao', 'giấy bóng', 'sáng rực', 'rước đèn', 'phá cỗ', 'đêm rằm'],
+    passageTitle: 'Đèn ông sao',
+    passage: 'Tết Trung thu năm nay, ông nội tự tay làm cho bé một chiếc đèn ông sao năm cánh. Khung đèn làm bằng nan tre uốn khéo, dán giấy bóng kính màu đỏ và màu vàng. Tối rằm, ánh nến bên trong tỏa sáng lung linh trông thật đẹp mắt.',
+    q1: { q: 'Ai đã tự tay làm chiếc đèn ông sao cho bé?', opts: ['Bố', 'Ông nội', 'Anh trai'], ans: 1 },
+    q2: { q: 'Khung chiếc đèn ông sao được làm bằng gì?', opts: ['Nan tre uốn khéo', 'Nhựa dẻo', 'Dây thép'], ans: 0 },
+    findVowel: { v: 'ao', ans: ['sao'] },
+    rule: {
+      prompt: 'Chọn g hoặc gh điền vào chỗ chấm:',
+      choices: ['g', 'gh'],
+      items: [
+        { pre: 'đồ ', post: 'ỗ', ans: 'g' },
+        { pre: '', post: 'é chơi', ans: 'gh' },
+        { pre: 'con ', post: 'ẹ', ans: 'gh' },
+        { pre: '', post: 'à con', ans: 'g' }
+      ]
+    },
+    picVowels: {
+      choices: ['a', 'ên', 'ô', 'ao'],
+      items: [
+        { icon: 'nha', pre: 'ngôi nh', post: '', ans: 'a' },
+        { icon: 'nen', pre: 'ngọn n', post: '', ans: 'ên' },
+        { icon: 'dongho', pre: 'đồng h', post: '', ans: 'ô' },
+        { icon: 'tao', pre: 'quả t', post: '', ans: 'ao' }
+      ]
+    },
+    dictVowels: ['ao', 'eo', 'ai', 'ay', 'ây', 'oi', 'ôi', 'ơi', 'an', 'ăn'],
+    dictWords: ['trung thu', 'ông sao', 'năm cánh', 'nan tre', 'giấy bóng', 'ánh nến', 'lung linh', 'tối rằm', 'đẹp mắt', 'ông nội'],
+    match: [
+      { icon: 'nha', word: 'ngôi nhà' },
+      { icon: 'nen', word: 'ngọn nến' },
+      { icon: 'dongho', word: 'đồng hồ' },
+      { icon: 'o', word: 'cái ô' }
+    ],
+    copyText: 'Đèn ông sao năm cánh tỏa sáng lung linh trong đêm rằm Trung thu.',
+    fill: {
+      bank: ['lung linh', 'rộn rã', 'khéo léo'],
+      sents: [
+        { pre: 'Ông nội uốn nan tre thật ', post: '.', ans: 'khéo léo' },
+        { pre: 'Ánh nến trong chiếc đèn ông sao sáng ', post: '.', ans: 'lung linh' }
+      ]
+    },
+    scrambles: [
+      { words: ['làm', 'ông', 'đèn', 'ông sao', 'cho', 'bé'], ans: ['ông làm đèn ông sao cho bé'] },
+      { words: ['rước', 'đèn', 'các', 'bạn', 'vui vẻ'], ans: ['các bạn vui vẻ rước đèn', 'các bạn rước đèn vui vẻ'] }
+    ]
+  },
+  {
+    id: 30, type: 'v2',
+    vowels: ['uân', 'uyên', 'oa', 'oe', 'ưng', 'êt'],
+    words: ['mùa xuân', 'bánh chưng', 'ngày Tết', 'sum vầy'],
+    sentence: 'Ngày Tết đến, cả nhà sum vầy bên nồi bánh chưng xanh.',
+    passageTitle: 'Tết sum vầy',
+    passage: 'Mùa xuân đến mang theo không khí Tết rộn ràng khắp phố phường. Bố mua một cành đào phai chúm chím nụ hồng. Mẹ gói những chiếc bánh chưng vuông vức. Sáng mồng một, bé mặc áo mới khoanh tay chúc Tết ông bà thật lễ phép.',
+    q1: { q: 'Bố đã mua cành hoa gì để đón Tết?', opts: ['Cành mai vàng', 'Cành đào phai chúm chím nụ hồng', 'Chậu hoa cúc'], ans: 1 },
+    q2: { q: 'Sáng mồng một, bé đã làm gì?', opts: ['Đi thả diều', 'Mặc áo mới khoanh tay chúc Tết ông bà', 'Đi bơi ở hồ'], ans: 1 },
+    tf: [{ text: 'Mẹ gói những chiếc bánh chưng vuông vức.', ans: 'Đ' }, { text: 'Không khí ngày Tết thật buồn tẻ.', ans: 'S' }],
+    rhymeHunt: { rhyme: 'uân', words: [{ w: 'xuân', ok: true }, { w: 'tuần', ok: true }, { w: 'quân', ok: true }, { w: 'thuyền', ok: false }, { w: 'huân', ok: true }, { w: 'ngoan', ok: false }] },
+    ortho: { prompt: 'Phân biệt r hay d:', choices: ['r', 'd'], items: [{ pre: '', post: 'ộn ràng', ans: 'r' }, { pre: 'cành ', post: 'âu', ans: 'd' }, { pre: 'cây ', post: 'au', ans: 'r' }, { pre: 'hạt ', post: 'ẻ', ans: 'd' }] },
+    dictVowels: ['uân', 'êt', 'ưng', 'oa', 'uyên', 'ươn'],
+    dictWords: ['mùa xuân', 'rộn ràng', 'đào phai', 'bánh chưng', 'vuông vức', 'lễ phép'],
+    riddles: [
+      { q: 'Bánh gì hình vuông, gói bằng lá dong xanh, có gạo nếp đỗ xanh thịt mỡ ăn dịp Tết?', opts: ['Bánh chưng', 'Bánh mì', 'Bánh bao'], ans: 0 },
+      { q: 'Hoa gì cánh hồng tươi, nở rộ mỗi khi Tết đến xuân về ở miền Bắc?', opts: ['Hoa đào', 'Hoa sen', 'Hoa phượng'], ans: 0 }
+    ],
+    sentMatch: [
+      { left: 'Cành đào phai', right: 'chúm chím nở những nụ hoa hồng.' },
+      { left: 'Sáng mồng một Tết,', right: 'bé lễ phép chúc ông bà mạnh khỏe.' },
+      { left: 'Nồi bánh chưng xanh', right: 'tỏa hương thơm ngát khắp nhà.' }
+    ],
+    spellPick: [{ opts: ['bánh chưng', 'bánh trưng'], ans: 0 }, { opts: ['mùa xuân', 'mùa suân'], ans: 0 }, { opts: ['rộn ràng', 'dộn dàng'], ans: 0 }],
+    punct: [{ text: 'Con chúc ông bà năm mới mạnh khỏe ạ', ans: '.' }, { text: 'Ngày Tết con thích ăn món bánh nào nhất', ans: '?' }],
+    scramble: { words: ['bé', 'chúc', 'Tết', 'ông', 'bà', 'lễ phép'], ans: ['bé lễ phép chúc tết ông bà', 'bé chúc tết ông bà lễ phép'] }
+  }
 ];
 
 /* ============================================================================
@@ -4171,7 +4858,8 @@ function renderHome() {
 
   const filterByRange = (ex) => {
     if (range === '1-10') return ex.id <= 10;
-    if (range === '11-20') return ex.id >= 11;
+    if (range === '11-20') return ex.id >= 11 && ex.id <= 20;
+    if (range === '21-30') return ex.id >= 21;
     return true;
   };
 
@@ -4199,8 +4887,8 @@ function renderHome() {
             <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeBg}">
               ${isMath ? 'Toán' : 'Tiếng Việt'} • Đề ${ex.id}
             </span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${isV2 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600'}">
-              ${isV2 ? 'Dạng mới' : 'Cơ bản'}
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${ex.id >= 21 ? 'bg-rose-100 text-rose-700' : (isV2 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600')}">
+              ${ex.id >= 21 ? 'Mới thêm' : (isV2 ? 'Dạng mới' : 'Cơ bản')}
             </span>
           </div>
           <h3 class="text-lg font-extrabold text-slate-800 leading-snug">Đề ôn tập số ${ex.id}</h3>
@@ -4269,13 +4957,13 @@ function renderHome() {
     <div class="mb-6 bg-white/90 backdrop-blur-sm rounded-3xl p-4 sm:p-5 border-2 border-amber-200/80 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" onclick="setHomeTab('all')" class="btn-touch px-4 py-2.5 rounded-2xl font-extrabold text-sm transition ${tab === 'all' ? 'bg-orange-500 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-orange-50'}">
-          Tất cả (40 đề)
+          Tất cả (${totalExams} đề)
         </button>
         <button type="button" onclick="setHomeTab('math')" class="btn-touch px-4 py-2.5 rounded-2xl font-extrabold text-sm transition ${tab === 'math' ? 'bg-sky-600 text-white shadow-sm' : 'bg-sky-50 text-sky-700 hover:bg-sky-100'}">
-          Môn Toán (${mathDone}/20)
+          Môn Toán (${mathDone}/${MATH_EXAMS.length})
         </button>
         <button type="button" onclick="setHomeTab('viet')" class="btn-touch px-4 py-2.5 rounded-2xl font-extrabold text-sm transition ${tab === 'viet' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">
-          Môn Tiếng Việt (${vietDone}/20)
+          Môn Tiếng Việt (${vietDone}/${VIET_EXAMS.length})
         </button>
       </div>
 
@@ -4287,7 +4975,10 @@ function renderHome() {
           Đề 1 – 10
         </button>
         <button type="button" onclick="setHomeRange('11-20')" class="btn-touch px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${range === '11-20' ? 'border-amber-500 bg-amber-50 text-amber-800' : 'border-slate-200 bg-white text-slate-600'}">
-          Đề 11 – 20 (Mới)
+          Đề 11 – 20
+        </button>
+        <button type="button" onclick="setHomeRange('21-30')" class="btn-touch px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${range === '21-30' ? 'border-rose-500 bg-rose-50 text-rose-700' : 'border-slate-200 bg-white text-slate-600'}">
+          Đề 21 – 30 (Mới)
         </button>
         ${totalDone > 0 ? `
           <button type="button" onclick="askResetProgress()" class="btn-touch px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 transition" title="Xóa điểm đã lưu">
