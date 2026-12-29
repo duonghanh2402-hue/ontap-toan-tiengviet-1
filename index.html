@@ -79,7 +79,7 @@
             Chúc QUANG ĐẠI học giỏi
           </h1>
           <p class="text-xs sm:text-sm font-bold text-slate-500">
-            Ôn Tập Cuối Học Kì I • Lớp 1 (30 Đề Toán + 30 Đề Tiếng Việt)
+            Ôn Tập Cuối Học Kì I • Lớp 1 (47 Đề Toán + 37 Đề Tiếng Việt)
           </p>
         </div>
       </div>
@@ -1291,7 +1291,7 @@ const MATH_EXAMS = [
   },
   {
     id: 10, type: 'v1',
-    count: [{ shape: 'flower', n: 9, col: '#ec4899' }, { shape: 'diamond', n: 5, col: '#0d9488' }, { shape: 'apple', n: 8, col: '#ef4444' }],
+    count: [{ shape: 'flower', n: 9, col: '#ec4899' }, { shape: 'diamond', n: 5, col: '#14b8a6' }, { shape: 'apple', n: 8, col: '#ef4444' }],
     nums: [4, 10, 0, 8, 6], order: 'desc',
     fillEqs: [
       { pre: '5 + ', post: ' = 8', ans: 3 },
@@ -1322,189 +1322,187 @@ const MATH_EXAMS = [
     picEq: { op: '-', a: 10, b: 5, res: 5, shape: 'circle', col: '#f97316' },
     makeNums: [1, 6, 7, 3, 10]
   },
-  // 10 DIVERSE MATH EXAMS (11 - 20)
-  ...[
-    {
-      id: 11,
-      bonds: [{ top: 8, left: 5, right: null, ans: 3 }, { top: 10, left: null, right: 4, ans: 6 }, { top: null, left: 4, right: 5, ans: 9 }],
-      tf: [{ text: 'Số liền sau của 7 là 8.', ans: 'Đ' }, { text: '4 + 5 = 10.', ans: 'S' }, { text: '9 bé hơn 6.', ans: 'S' }, { text: '10 - 3 = 7.', ans: 'Đ' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [3, 4, null, 6, null, 8], ans: [5, 7] }, { label: 'Đếm ngược:', arr: [10, null, 8, null, 6, 5], ans: [9, 7] }],
-      spatial: {
-        items: [{ name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
-        qs: [
-          { q: 'Hình nào nằm ở giữa Quả táo và Bông hoa?', opts: ['Quả táo', 'Ngôi sao', 'Bông hoa'], ans: 1 },
-          { q: 'Bên phải Ngôi sao là hình nào?', opts: ['Quả táo', 'Ngôi sao', 'Bông hoa'], ans: 2 }
-        ]
-      },
-      pattern: { seq: ['circle', 'square', 'circle', 'square', 'circle'], opts: ['square', 'triangle', 'circle'], ans: 0 },
-      chains: [{ start: 4, steps: [{ op: '+ 3', ans: 7 }, { op: '- 2', ans: 5 }, { op: '+ 4', ans: 9 }] }, { start: 10, steps: [{ op: '- 4', ans: 6 }, { op: '+ 2', ans: 8 }, { op: '- 5', ans: 3 }] }],
-      targetPick: { target: 8, cards: [{ expr: '5 + 3', ok: true }, { expr: '9 - 2', ok: false }, { expr: '10 - 2', ok: true }, { expr: '4 + 4', ok: true }, { expr: '6 + 3', ok: false }, { expr: '8 + 0', ok: true }] },
-      wordProb: { text: 'Lan có 5 cái kẹo, mẹ cho Lan thêm 3 cái kẹo nữa. Hỏi Lan có tất cả bao nhiêu cái kẹo?', a: 5, op: '+', b: 3, res: 8 }
+  // 10 ĐỀ TOÁN TƯ DUY ĐA DẠNG (ĐỀ 11 - ĐỀ 20)
+  {
+    id: 11, type: 'v2',
+    bonds: [{ top: 8, left: 3, right: null, ans: 5 }, { top: 10, left: null, right: 4, ans: 6 }, { top: null, left: 5, right: 4, ans: 9 }],
+    tf: [{ text: '4 + 5 = 9.', ans: 'Đ' }, { text: '10 - 3 = 6.', ans: 'S' }, { text: 'Số liền sau của 7 là 8.', ans: 'Đ' }, { text: '9 bé hơn 6.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [0, 1, null, 3, null, 5], ans: [2, 4] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
+    spatial: {
+      items: [{ name: 'Hình tròn', shape: 'circle', col: '#ef4444' }, { name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Tam giác', shape: 'triangle', col: '#22c55e' }],
+      qs: [
+        { q: 'Hình nào nằm ở giữa Hình tròn và Tam giác?', opts: ['Hình tròn', 'Hình vuông', 'Tam giác'], ans: 1 },
+        { q: 'Bên phải Hình vuông là hình nào?', opts: ['Hình tròn', 'Hình vuông', 'Tam giác'], ans: 2 }
+      ]
     },
-    {
-      id: 12,
-      bonds: [{ top: 9, left: 6, right: null, ans: 3 }, { top: 7, left: null, right: 5, ans: 2 }, { top: null, left: 6, right: 4, ans: 10 }],
-      tf: [{ text: 'Số bé nhất có một chữ số là 0.', ans: 'Đ' }, { text: '6 + 3 = 8.', ans: 'S' }, { text: '8 - 4 = 4.', ans: 'Đ' }, { text: '5 + 0 = 0.', ans: 'S' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [1, null, 3, 4, null, 6], ans: [2, 5] }, { label: 'Đếm ngược:', arr: [9, 8, null, 6, null, 4], ans: [7, 5] }],
-      spatial: {
-        items: [{ name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Hình tròn', shape: 'circle', col: '#ef4444' }, { name: 'Tam giác', shape: 'triangle', col: '#22c55e' }],
-        qs: [
-          { q: 'Bên trái Hình tròn là hình nào?', opts: ['Hình vuông', 'Hình tròn', 'Tam giác'], ans: 0 },
-          { q: 'Hình nào ở giữa Hình vuông và Tam giác?', opts: ['Hình vuông', 'Hình tròn', 'Tam giác'], ans: 1 }
-        ]
-      },
-      pattern: { seq: ['triangle', 'triangle', 'circle', 'triangle', 'triangle'], opts: ['triangle', 'circle', 'square'], ans: 1 },
-      chains: [{ start: 3, steps: [{ op: '+ 5', ans: 8 }, { op: '- 3', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 9, steps: [{ op: '- 3', ans: 6 }, { op: '- 2', ans: 4 }, { op: '+ 3', ans: 7 }] }],
-      targetPick: { target: 7, cards: [{ expr: '4 + 3', ok: true }, { expr: '10 - 3', ok: true }, { expr: '5 + 3', ok: false }, { expr: '9 - 2', ok: true }, { expr: '6 + 2', ok: false }, { expr: '7 - 0', ok: true }] },
-      wordProb: { text: 'Trên cành có 9 con chim, sau đó có 4 con chim bay đi. Hỏi trên cành còn lại bao nhiêu con chim?', a: 9, op: '-', b: 4, res: 5 }
+    pattern: { seq: ['circle', 'square', 'circle', 'square', 'circle'], opts: ['circle', 'square', 'triangle'], ans: 1 },
+    chains: [{ start: 3, steps: [{ op: '+ 4', ans: 7 }, { op: '- 2', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 9, steps: [{ op: '- 3', ans: 6 }, { op: '+ 2', ans: 8 }, { op: '- 4', ans: 4 }] }],
+    targetPick: { target: 8, cards: [{ expr: '5 + 3', ok: true }, { expr: '10 - 2', ok: true }, { expr: '4 + 3', ok: false }, { expr: '6 + 2', ok: true }, { expr: '9 - 2', ok: false }, { expr: '8 + 0', ok: true }] },
+    wordProb: { text: 'Quang Đại có 5 cái kẹo, mẹ cho thêm 4 cái kẹo nữa. Hỏi Quang Đại có tất cả bao nhiêu cái kẹo?', a: 5, op: '+', b: 4, res: 9 }
+  },
+  {
+    id: 12, type: 'v2',
+    bonds: [{ top: 9, left: 6, right: null, ans: 3 }, { top: 7, left: null, right: 2, ans: 5 }, { top: null, left: 4, right: 6, ans: 10 }],
+    tf: [{ text: '6 + 4 = 10.', ans: 'Đ' }, { text: '8 - 5 = 4.', ans: 'S' }, { text: 'Số liền trước của 5 là 4.', ans: 'Đ' }, { text: '7 + 0 = 0.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [2, null, 4, 5, null, 7], ans: [3, 6] }, { label: 'Đếm ngược:', arr: [9, null, 7, 6, null, 4], ans: [8, 5] }],
+    spatial: {
+      items: [{ name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
+      qs: [
+        { q: 'Bên trái Quả táo là hình nào?', opts: ['Ngôi sao', 'Quả táo', 'Bông hoa'], ans: 0 },
+        { q: 'Hình ở ngoài cùng bên phải là hình nào?', opts: ['Ngôi sao', 'Quả táo', 'Bông hoa'], ans: 2 }
+      ]
     },
-    {
-      id: 13,
-      bonds: [{ top: 10, left: 7, right: null, ans: 3 }, { top: 8, left: null, right: 4, ans: 4 }, { top: null, left: 3, right: 6, ans: 9 }],
-      tf: [{ text: '10 lớn hơn 9.', ans: 'Đ' }, { text: '7 - 2 = 6.', ans: 'S' }, { text: '3 + 7 = 10.', ans: 'Đ' }, { text: '9 - 9 = 1.', ans: 'S' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [4, 5, null, 7, null, 9], ans: [6, 8] }, { label: 'Đếm ngược:', arr: [8, null, 6, 5, null, 3], ans: [7, 4] }],
-      spatial: {
-        items: [{ name: 'Hình thoi', shape: 'diamond', col: '#a855f7' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }],
-        qs: [
-          { q: 'Hình ở ngoài cùng bên phải là hình nào?', opts: ['Hình thoi', 'Quả táo', 'Ngôi sao'], ans: 2 },
-          { q: 'Hình ở ngoài cùng bên trái là hình nào?', opts: ['Hình thoi', 'Quả táo', 'Ngôi sao'], ans: 0 }
-        ]
-      },
-      pattern: { seq: ['star', 'apple', 'star', 'apple', 'star'], opts: ['star', 'apple', 'square'], ans: 1 },
-      chains: [{ start: 2, steps: [{ op: '+ 4', ans: 6 }, { op: '+ 3', ans: 9 }, { op: '- 4', ans: 5 }] }, { start: 8, steps: [{ op: '- 5', ans: 3 }, { op: '+ 6', ans: 9 }, { op: '- 1', ans: 8 }] }],
-      targetPick: { target: 9, cards: [{ expr: '6 + 3', ok: true }, { expr: '10 - 1', ok: true }, { expr: '5 + 3', ok: false }, { expr: '4 + 5', ok: true }, { expr: '8 + 2', ok: false }, { expr: '7 + 2', ok: true }] },
-      wordProb: { text: 'Tổ Một có 6 bạn, Tổ Hai có 4 bạn. Hỏi cả hai tổ có tất cả bao nhiêu bạn?', a: 6, op: '+', b: 4, res: 10 }
+    pattern: { seq: ['triangle', 'triangle', 'circle', 'triangle', 'triangle'], opts: ['triangle', 'circle', 'square'], ans: 1 },
+    chains: [{ start: 4, steps: [{ op: '+ 5', ans: 9 }, { op: '- 6', ans: 3 }, { op: '+ 4', ans: 7 }] }, { start: 10, steps: [{ op: '- 5', ans: 5 }, { op: '+ 3', ans: 8 }, { op: '- 2', ans: 6 }] }],
+    targetPick: { target: 7, cards: [{ expr: '4 + 3', ok: true }, { expr: '10 - 3', ok: true }, { expr: '5 + 3', ok: false }, { expr: '9 - 2', ok: true }, { expr: '6 + 2', ok: false }, { expr: '5 + 2', ok: true }] },
+    wordProb: { text: 'Trên cành có 9 con chim, sau đó 3 con bay đi. Hỏi trên cành còn lại bao nhiêu con chim?', a: 9, op: '-', b: 3, res: 6 }
+  },
+  {
+    id: 13, type: 'v2',
+    bonds: [{ top: 10, left: 2, right: null, ans: 8 }, { top: 6, left: null, right: 3, ans: 3 }, { top: null, left: 7, right: 2, ans: 9 }],
+    tf: [{ text: '3 + 7 = 10.', ans: 'Đ' }, { text: '9 - 4 = 5.', ans: 'Đ' }, { text: '5 + 2 = 8.', ans: 'S' }, { text: '10 lớn hơn 8.', ans: 'Đ' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [4, 5, null, 7, null, 9], ans: [6, 8] }, { label: 'Đếm ngược:', arr: [8, 7, null, 5, null, 3], ans: [6, 4] }],
+    spatial: {
+      items: [{ name: 'Hình vuông', shape: 'square', col: '#22c55e' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Hình tròn', shape: 'circle', col: '#38bdf8' }],
+      qs: [
+        { q: 'Hình nào nằm ở giữa Hình vuông và Hình tròn?', opts: ['Hình vuông', 'Ngôi sao', 'Hình tròn'], ans: 1 },
+        { q: 'Bên trái Ngôi sao là hình nào?', opts: ['Hình vuông', 'Ngôi sao', 'Hình tròn'], ans: 0 }
+      ]
     },
-    {
-      id: 14,
-      bonds: [{ top: 6, left: 4, right: null, ans: 2 }, { top: 9, left: null, right: 2, ans: 7 }, { top: null, left: 5, right: 5, ans: 10 }],
-      tf: [{ text: 'Số liền trước của 6 là 5.', ans: 'Đ' }, { text: '8 + 1 = 10.', ans: 'S' }, { text: '10 - 5 = 5.', ans: 'Đ' }, { text: '4 + 4 = 9.', ans: 'S' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [0, null, 2, 3, null, 5], ans: [1, 4] }, { label: 'Đếm ngược:', arr: [7, 6, null, 4, null, 2], ans: [5, 3] }],
-      spatial: {
-        items: [{ name: 'Bông hoa', shape: 'flower', col: '#ec4899' }, { name: 'Hình vuông', shape: 'square', col: '#22c55e' }, { name: 'Hình tròn', shape: 'circle', col: '#38bdf8' }],
-        qs: [
-          { q: 'Hình vuông nằm ở vị trí nào?', opts: ['Bên trái Bông hoa', 'Ở giữa Bông hoa và Hình tròn', 'Bên phải Hình tròn'], ans: 1 },
-          { q: 'Bên trái Hình vuông là hình nào?', opts: ['Bông hoa', 'Hình vuông', 'Hình tròn'], ans: 0 }
-        ]
-      },
-      pattern: { seq: ['square', 'triangle', 'square', 'triangle', 'square'], opts: ['circle', 'square', 'triangle'], ans: 2 },
-      chains: [{ start: 5, steps: [{ op: '+ 2', ans: 7 }, { op: '+ 3', ans: 10 }, { op: '- 6', ans: 4 }] }, { start: 7, steps: [{ op: '- 2', ans: 5 }, { op: '+ 4', ans: 9 }, { op: '- 3', ans: 6 }] }],
-      targetPick: { target: 6, cards: [{ expr: '4 + 2', ok: true }, { expr: '10 - 4', ok: true }, { expr: '3 + 4', ok: false }, { expr: '9 - 3', ok: true }, { expr: '8 - 1', ok: false }, { expr: '5 + 1', ok: true }] },
-      wordProb: { text: 'Bà có 10 quả cam, bà biếu hàng xóm 3 quả cam. Hỏi bà còn lại bao nhiêu quả cam?', a: 10, op: '-', b: 3, res: 7 }
+    pattern: { seq: ['star', 'square', 'star', 'square', 'star'], opts: ['square', 'star', 'circle'], ans: 0 },
+    chains: [{ start: 2, steps: [{ op: '+ 6', ans: 8 }, { op: '- 5', ans: 3 }, { op: '+ 7', ans: 10 }] }, { start: 8, steps: [{ op: '- 2', ans: 6 }, { op: '- 4', ans: 2 }, { op: '+ 7', ans: 9 }] }],
+    targetPick: { target: 9, cards: [{ expr: '6 + 3', ok: true }, { expr: '10 - 1', ok: true }, { expr: '4 + 4', ok: false }, { expr: '7 + 2', ok: true }, { expr: '5 + 3', ok: false }, { expr: '5 + 4', ok: true }] },
+    wordProb: { text: 'Trong vườn có 6 cây cam và 4 cây bưởi. Hỏi trong vườn có tất cả bao nhiêu cây?', a: 6, op: '+', b: 4, res: 10 }
+  },
+  {
+    id: 14, type: 'v2',
+    bonds: [{ top: 8, left: 6, right: null, ans: 2 }, { top: 9, left: null, right: 5, ans: 4 }, { top: null, left: 3, right: 4, ans: 7 }],
+    tf: [{ text: '10 - 6 = 4.', ans: 'Đ' }, { text: '2 + 6 = 9.', ans: 'S' }, { text: '8 - 8 = 0.', ans: 'Đ' }, { text: 'Số bé nhất là 1.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [1, 2, null, 4, null, 6], ans: [3, 5] }, { label: 'Đếm ngược:', arr: [7, null, 5, 4, null, 2], ans: [6, 3] }],
+    spatial: {
+      items: [{ name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Hình thoi', shape: 'diamond', col: '#a855f7' }, { name: 'Tam giác', shape: 'triangle', col: '#f97316' }],
+      qs: [
+        { q: 'Bên phải Hình thoi là hình nào?', opts: ['Quả táo', 'Hình thoi', 'Tam giác'], ans: 2 },
+        { q: 'Hình ở ngoài cùng bên trái là hình nào?', opts: ['Quả táo', 'Hình thoi', 'Tam giác'], ans: 0 }
+      ]
     },
-    {
-      id: 15,
-      bonds: [{ top: 7, left: 3, right: null, ans: 4 }, { top: 10, left: null, right: 2, ans: 8 }, { top: null, left: 6, right: 3, ans: 9 }],
-      tf: [{ text: '2 + 6 = 8.', ans: 'Đ' }, { text: '9 - 4 = 6.', ans: 'S' }, { text: '7 lớn hơn 10.', ans: 'S' }, { text: '6 - 6 = 0.', ans: 'Đ' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [5, null, 7, 8, null, 10], ans: [6, 9] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
-      spatial: {
-        items: [{ name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Tam giác', shape: 'triangle', col: '#f97316' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }],
-        qs: [
-          { q: 'Tam giác nằm ở giữa hai hình nào?', opts: ['Ngôi sao và Quả táo', 'Chỉ có Ngôi sao', 'Chỉ có Quả táo'], ans: 0 },
-          { q: 'Bên phải Tam giác là hình nào?', opts: ['Ngôi sao', 'Tam giác', 'Quả táo'], ans: 2 }
-        ]
-      },
-      pattern: { seq: ['circle', 'circle', 'square', 'circle', 'circle'], opts: ['circle', 'square', 'diamond'], ans: 1 },
-      chains: [{ start: 1, steps: [{ op: '+ 6', ans: 7 }, { op: '- 4', ans: 3 }, { op: '+ 5', ans: 8 }] }, { start: 10, steps: [{ op: '- 2', ans: 8 }, { op: '- 3', ans: 5 }, { op: '+ 4', ans: 9 }] }],
-      targetPick: { target: 10, cards: [{ expr: '6 + 4', ok: true }, { expr: '7 + 3', ok: true }, { expr: '5 + 4', ok: false }, { expr: '8 + 2', ok: true }, { expr: '9 + 0', ok: false }, { expr: '5 + 5', ok: true }] },
-      wordProb: { text: 'An vẽ được 4 bông hoa, Bình vẽ được 5 bông hoa. Hỏi cả hai bạn vẽ được bao nhiêu bông hoa?', a: 4, op: '+', b: 5, res: 9 }
+    pattern: { seq: ['apple', 'circle', 'apple', 'circle', 'apple'], opts: ['apple', 'circle', 'star'], ans: 1 },
+    chains: [{ start: 5, steps: [{ op: '+ 3', ans: 8 }, { op: '- 4', ans: 4 }, { op: '+ 5', ans: 9 }] }, { start: 10, steps: [{ op: '- 7', ans: 3 }, { op: '+ 6', ans: 9 }, { op: '- 5', ans: 4 }] }],
+    targetPick: { target: 6, cards: [{ expr: '3 + 3', ok: true }, { expr: '10 - 4', ok: true }, { expr: '8 - 1', ok: false }, { expr: '9 - 3', ok: true }, { expr: '4 + 3', ok: false }, { expr: '2 + 4', ok: true }] },
+    wordProb: { text: 'Lan có 10 quyển vở, Lan tặng bạn 4 quyển vở. Hỏi Lan còn lại bao nhiêu quyển vở?', a: 10, op: '-', b: 4, res: 6 }
+  },
+  {
+    id: 15, type: 'v2',
+    bonds: [{ top: 10, left: 7, right: null, ans: 3 }, { top: 8, left: null, right: 4, ans: 4 }, { top: null, left: 2, right: 7, ans: 9 }],
+    tf: [{ text: '5 + 5 = 10.', ans: 'Đ' }, { text: '7 - 3 = 5.', ans: 'S' }, { text: 'Số liền sau của 9 là 10.', ans: 'Đ' }, { text: '4 lớn hơn 7.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [5, 6, null, 8, null, 10], ans: [7, 9] }, { label: 'Đếm ngược:', arr: [6, 5, null, 3, null, 1], ans: [4, 2] }],
+    spatial: {
+      items: [{ name: 'Bông hoa', shape: 'flower', col: '#ec4899' }, { name: 'Hình tròn', shape: 'circle', col: '#14b8a6' }, { name: 'Hình vuông', shape: 'square', col: '#f59e0b' }],
+      qs: [
+        { q: 'Hình tròn nằm ở vị trí nào?', opts: ['Ở giữa Bông hoa và Hình vuông', 'Bên trái Bông hoa', 'Bên phải Hình vuông'], ans: 0 },
+        { q: 'Bên trái Hình tròn là hình nào?', opts: ['Bông hoa', 'Hình tròn', 'Hình vuông'], ans: 0 }
+      ]
     },
-    {
-      id: 16,
-      bonds: [{ top: 8, left: 6, right: null, ans: 2 }, { top: 9, left: null, right: 4, ans: 5 }, { top: null, left: 7, right: 3, ans: 10 }],
-      tf: [{ text: '5 + 4 = 9.', ans: 'Đ' }, { text: '8 - 3 = 4.', ans: 'S' }, { text: '3 bé hơn 5.', ans: 'Đ' }, { text: '10 - 0 = 0.', ans: 'S' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [2, 3, null, 5, null, 7], ans: [4, 6] }, { label: 'Đếm ngược:', arr: [6, null, 4, 3, null, 1], ans: [5, 2] }],
-      spatial: {
-        items: [{ name: 'Hình tròn', shape: 'circle', col: '#14b8a6' }, { name: 'Hình thoi', shape: 'diamond', col: '#a855f7' }, { name: 'Hình vuông', shape: 'square', col: '#f59e0b' }],
-        qs: [
-          { q: 'Hình nào ở giữa Hình tròn và Hình vuông?', opts: ['Hình tròn', 'Hình thoi', 'Hình vuông'], ans: 1 },
-          { q: 'Bên trái Hình thoi là hình nào?', opts: ['Hình tròn', 'Hình thoi', 'Hình vuông'], ans: 0 }
-        ]
-      },
-      pattern: { seq: ['diamond', 'star', 'diamond', 'star', 'diamond'], opts: ['diamond', 'triangle', 'star'], ans: 2 },
-      chains: [{ start: 6, steps: [{ op: '- 2', ans: 4 }, { op: '+ 5', ans: 9 }, { op: '- 3', ans: 6 }] }, { start: 3, steps: [{ op: '+ 3', ans: 6 }, { op: '+ 4', ans: 10 }, { op: '- 7', ans: 3 }] }],
-      targetPick: { target: 5, cards: [{ expr: '3 + 2', ok: true }, { expr: '9 - 4', ok: true }, { expr: '8 - 2', ok: false }, { expr: '10 - 5', ok: true }, { expr: '2 + 4', ok: false }, { expr: '1 + 4', ok: true }] },
-      wordProb: { text: 'Trong hộp có 8 chiếc bút chì, Minh lấy ra 3 chiếc để dùng. Hỏi trong hộp còn lại bao nhiêu chiếc bút chì?', a: 8, op: '-', b: 3, res: 5 }
+    pattern: { seq: ['square', 'triangle', 'square', 'triangle', 'square'], opts: ['square', 'circle', 'triangle'], ans: 2 },
+    chains: [{ start: 1, steps: [{ op: '+ 7', ans: 8 }, { op: '- 3', ans: 5 }, { op: '+ 4', ans: 9 }] }, { start: 9, steps: [{ op: '- 6', ans: 3 }, { op: '+ 7', ans: 10 }, { op: '- 4', ans: 6 }] }],
+    targetPick: { target: 10, cards: [{ expr: '8 + 2', ok: true }, { expr: '6 + 4', ok: true }, { expr: '5 + 4', ok: false }, { expr: '7 + 3', ok: true }, { expr: '9 + 0', ok: false }, { expr: '5 + 5', ok: true }] },
+    wordProb: { text: 'Bến xe có 4 chiếc ô tô, lát sau có thêm 5 chiếc ô tô nữa vào bến. Hỏi bến xe có tất cả bao nhiêu chiếc ô tô?', a: 4, op: '+', b: 5, res: 9 }
+  },
+  {
+    id: 16, type: 'v2',
+    bonds: [{ top: 7, left: 4, right: null, ans: 3 }, { top: 10, left: null, right: 5, ans: 5 }, { top: null, left: 6, right: 2, ans: 8 }],
+    tf: [{ text: '9 - 0 = 9.', ans: 'Đ' }, { text: '3 + 5 = 9.', ans: 'S' }, { text: '8 - 4 = 4.', ans: 'Đ' }, { text: '6 bé hơn 2.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [3, null, 5, 6, null, 8], ans: [4, 7] }, { label: 'Đếm ngược:', arr: [10, null, 8, 7, null, 5], ans: [9, 6] }],
+    spatial: {
+      items: [{ name: 'Tam giác', shape: 'triangle', col: '#22c55e' }, { name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }],
+      qs: [
+        { q: 'Bên phải Hình vuông là hình nào?', opts: ['Tam giác', 'Hình vuông', 'Ngôi sao'], ans: 2 },
+        { q: 'Hình ở giữa Tam giác và Ngôi sao là hình nào?', opts: ['Tam giác', 'Hình vuông', 'Ngôi sao'], ans: 1 }
+      ]
     },
-    {
-      id: 17,
-      bonds: [{ top: 10, left: 5, right: null, ans: 5 }, { top: 8, left: null, right: 7, ans: 1 }, { top: null, left: 4, right: 4, ans: 8 }],
-      tf: [{ text: 'Số liền sau của 9 là 10.', ans: 'Đ' }, { text: '3 + 5 = 9.', ans: 'S' }, { text: '7 - 4 = 3.', ans: 'Đ' }, { text: '6 + 4 = 9.', ans: 'S' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [4, null, 6, 7, null, 9], ans: [5, 8] }, { label: 'Đếm ngược:', arr: [9, null, 7, 6, null, 4], ans: [8, 5] }],
-      spatial: {
-        items: [{ name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }, { name: 'Tam giác', shape: 'triangle', col: '#22c55e' }],
-        qs: [
-          { q: 'Bên phải Bông hoa là hình nào?', opts: ['Quả táo', 'Bông hoa', 'Tam giác'], ans: 2 },
-          { q: 'Hình ở ngoài cùng bên trái là hình nào?', opts: ['Quả táo', 'Bông hoa', 'Tam giác'], ans: 0 }
-        ]
-      },
-      pattern: { seq: ['apple', 'flower', 'apple', 'flower', 'apple'], opts: ['flower', 'apple', 'circle'], ans: 0 },
-      chains: [{ start: 4, steps: [{ op: '+ 4', ans: 8 }, { op: '- 5', ans: 3 }, { op: '+ 7', ans: 10 }] }, { start: 9, steps: [{ op: '- 4', ans: 5 }, { op: '+ 2', ans: 7 }, { op: '- 6', ans: 1 }] }],
-      targetPick: { target: 8, cards: [{ expr: '6 + 2', ok: true }, { expr: '10 - 2', ok: true }, { expr: '4 + 5', ok: false }, { expr: '9 - 1', ok: true }, { expr: '3 + 4', ok: false }, { expr: '7 + 1', ok: true }] },
-      wordProb: { text: 'Hàng trên có 4 quyển vở, hàng dưới có 6 quyển vở. Hỏi cả hai hàng có bao nhiêu quyển vở?', a: 4, op: '+', b: 6, res: 10 }
+    pattern: { seq: ['diamond', 'star', 'diamond', 'star', 'diamond'], opts: ['star', 'diamond', 'circle'], ans: 0 },
+    chains: [{ start: 6, steps: [{ op: '- 2', ans: 4 }, { op: '+ 5', ans: 9 }, { op: '- 7', ans: 2 }] }, { start: 3, steps: [{ op: '+ 5', ans: 8 }, { op: '- 6', ans: 2 }, { op: '+ 8', ans: 10 }] }],
+    targetPick: { target: 5, cards: [{ expr: '9 - 4', ok: true }, { expr: '2 + 3', ok: true }, { expr: '8 - 2', ok: false }, { expr: '10 - 5', ok: true }, { expr: '4 + 2', ok: false }, { expr: '7 - 2', ok: true }] },
+    wordProb: { text: 'Bà có 8 quả bưởi, bà biếu hàng xóm 3 quả. Hỏi bà còn lại bao nhiêu quả bưởi?', a: 8, op: '-', b: 3, res: 5 }
+  },
+  {
+    id: 17, type: 'v2',
+    bonds: [{ top: 9, left: 2, right: null, ans: 7 }, { top: 8, left: null, right: 1, ans: 7 }, { top: null, left: 5, right: 3, ans: 8 }],
+    tf: [{ text: '2 + 8 = 10.', ans: 'Đ' }, { text: '10 - 7 = 2.', ans: 'S' }, { text: '7 + 1 = 8.', ans: 'Đ' }, { text: 'Số liền trước của 10 là 8.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [0, null, 2, 3, null, 5], ans: [1, 4] }, { label: 'Đếm ngược:', arr: [9, 8, null, 6, null, 4], ans: [7, 5] }],
+    spatial: {
+      items: [{ name: 'Hình tròn', shape: 'circle', col: '#0284c7' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }],
+      qs: [
+        { q: 'Bên trái Bông hoa là hình nào?', opts: ['Hình tròn', 'Bông hoa', 'Quả táo'], ans: 0 },
+        { q: 'Hình ở ngoài cùng bên phải là hình nào?', opts: ['Hình tròn', 'Bông hoa', 'Quả táo'], ans: 2 }
+      ]
     },
-    {
-      id: 18,
-      bonds: [{ top: 9, left: 8, right: null, ans: 1 }, { top: 7, left: null, right: 2, ans: 5 }, { top: null, left: 3, right: 4, ans: 7 }],
-      tf: [{ text: '10 - 6 = 4.', ans: 'Đ' }, { text: '2 + 7 = 8.', ans: 'S' }, { text: '4 bé hơn 8.', ans: 'Đ' }, { text: '5 + 5 = 9.', ans: 'S' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [1, 2, null, 4, null, 6], ans: [3, 5] }, { label: 'Đếm ngược:', arr: [8, 7, null, 5, null, 3], ans: [6, 4] }],
-      spatial: {
-        items: [{ name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Hình thoi', shape: 'diamond', col: '#a855f7' }],
-        qs: [
-          { q: 'Ngôi sao nằm ở giữa hai hình nào?', opts: ['Hình vuông và Hình thoi', 'Chỉ Hình vuông', 'Chỉ Hình thoi'], ans: 0 },
-          { q: 'Bên trái Ngôi sao là hình nào?', opts: ['Hình vuông', 'Ngôi sao', 'Hình thoi'], ans: 0 }
-        ]
-      },
-      pattern: { seq: ['triangle', 'square', 'triangle', 'square', 'triangle'], opts: ['triangle', 'square', 'circle'], ans: 1 },
-      chains: [{ start: 2, steps: [{ op: '+ 5', ans: 7 }, { op: '+ 2', ans: 9 }, { op: '- 5', ans: 4 }] }, { start: 10, steps: [{ op: '- 3', ans: 7 }, { op: '- 4', ans: 3 }, { op: '+ 6', ans: 9 }] }],
-      targetPick: { target: 7, cards: [{ expr: '5 + 2', ok: true }, { expr: '8 - 1', ok: true }, { expr: '10 - 4', ok: false }, { expr: '3 + 4', ok: true }, { expr: '6 + 3', ok: false }, { expr: '9 - 2', ok: true }] },
-      wordProb: { text: 'Có 7 quả bóng bay, bị bay mất 2 quả. Hỏi còn lại bao nhiêu quả bóng bay?', a: 7, op: '-', b: 2, res: 5 }
+    pattern: { seq: ['circle', 'triangle', 'circle', 'triangle', 'circle'], opts: ['circle', 'triangle', 'square'], ans: 1 },
+    chains: [{ start: 4, steps: [{ op: '+ 6', ans: 10 }, { op: '- 8', ans: 2 }, { op: '+ 5', ans: 7 }] }, { start: 7, steps: [{ op: '- 3', ans: 4 }, { op: '+ 4', ans: 8 }, { op: '- 5', ans: 3 }] }],
+    targetPick: { target: 8, cards: [{ expr: '4 + 4', ok: true }, { expr: '9 - 1', ok: true }, { expr: '6 + 3', ok: false }, { expr: '7 + 1', ok: true }, { expr: '10 - 3', ok: false }, { expr: '10 - 2', ok: true }] },
+    wordProb: { text: 'Tổ 1 có 3 bạn nam và 5 bạn nữ. Hỏi tổ 1 có tất cả bao nhiêu bạn?', a: 3, op: '+', b: 5, res: 8 }
+  },
+  {
+    id: 18, type: 'v2',
+    bonds: [{ top: 10, left: 9, right: null, ans: 1 }, { top: 9, left: null, right: 6, ans: 3 }, { top: null, left: 4, right: 4, ans: 8 }],
+    tf: [{ text: '6 + 3 = 9.', ans: 'Đ' }, { text: '10 - 9 = 2.', ans: 'S' }, { text: '5 + 0 = 5.', ans: 'Đ' }, { text: '3 lớn hơn 9.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [2, 3, null, 5, null, 7], ans: [4, 6] }, { label: 'Đếm ngược:', arr: [8, null, 6, 5, null, 3], ans: [7, 4] }],
+    spatial: {
+      items: [{ name: 'Hình thoi', shape: 'diamond', col: '#9333ea' }, { name: 'Tam giác', shape: 'triangle', col: '#f97316' }, { name: 'Hình vuông', shape: 'square', col: '#22c55e' }],
+      qs: [
+        { q: 'Hình nào nằm ở giữa Hình thoi và Hình vuông?', opts: ['Hình thoi', 'Tam giác', 'Hình vuông'], ans: 1 },
+        { q: 'Bên phải Tam giác là hình nào?', opts: ['Hình thoi', 'Tam giác', 'Hình vuông'], ans: 2 }
+      ]
     },
-    {
-      id: 19,
-      bonds: [{ top: 10, left: 9, right: null, ans: 1 }, { top: 6, left: null, right: 3, ans: 3 }, { top: null, left: 5, right: 4, ans: 9 }],
-      tf: [{ text: '8 + 2 = 10.', ans: 'Đ' }, { text: '9 - 5 = 3.', ans: 'S' }, { text: '6 lớn hơn 2.', ans: 'Đ' }, { text: '7 - 7 = 1.', ans: 'S' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [3, null, 5, 6, null, 8], ans: [4, 7] }, { label: 'Đếm ngược:', arr: [10, null, 8, 7, null, 5], ans: [9, 6] }],
-      spatial: {
-        items: [{ name: 'Tam giác', shape: 'triangle', col: '#f97316' }, { name: 'Hình tròn', shape: 'circle', col: '#ef4444' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
-        qs: [
-          { q: 'Hình tròn nằm ở giữa hai hình nào?', opts: ['Tam giác và Bông hoa', 'Chỉ Tam giác', 'Chỉ Bông hoa'], ans: 0 },
-          { q: 'Bên phải Hình tròn là hình nào?', opts: ['Tam giác', 'Hình tròn', 'Bông hoa'], ans: 2 }
-        ]
-      },
-      pattern: { seq: ['square', 'square', 'triangle', 'square', 'square'], opts: ['square', 'circle', 'triangle'], ans: 2 },
-      chains: [{ start: 5, steps: [{ op: '+ 3', ans: 8 }, { op: '- 6', ans: 2 }, { op: '+ 7', ans: 9 }] }, { start: 8, steps: [{ op: '- 4', ans: 4 }, { op: '+ 6', ans: 10 }, { op: '- 5', ans: 5 }] }],
-      targetPick: { target: 9, cards: [{ expr: '5 + 4', ok: true }, { expr: '8 + 1', ok: true }, { expr: '10 - 2', ok: false }, { expr: '6 + 3', ok: true }, { expr: '4 + 4', ok: false }, { expr: '10 - 1', ok: true }] },
-      wordProb: { text: 'Đàn gà có 6 con gà mái và 3 con gà trống. Hỏi đàn gà có tất cả bao nhiêu con?', a: 6, op: '+', b: 3, res: 9 }
+    pattern: { seq: ['flower', 'circle', 'flower', 'circle', 'flower'], opts: ['circle', 'flower', 'star'], ans: 0 },
+    chains: [{ start: 8, steps: [{ op: '- 5', ans: 3 }, { op: '+ 6', ans: 9 }, { op: '- 4', ans: 5 }] }, { start: 2, steps: [{ op: '+ 7', ans: 9 }, { op: '- 3', ans: 6 }, { op: '+ 4', ans: 10 }] }],
+    targetPick: { target: 7, cards: [{ expr: '1 + 6', ok: true }, { expr: '9 - 2', ok: true }, { expr: '10 - 2', ok: false }, { expr: '3 + 4', ok: true }, { expr: '5 + 1', ok: false }, { expr: '8 - 1', ok: true }] },
+    wordProb: { text: 'Trong hộp có 10 chiếc bút màu, bé làm rơi mất 2 chiếc. Hỏi trong hộp còn lại bao nhiêu chiếc bút màu?', a: 10, op: '-', b: 2, res: 8 }
+  },
+  {
+    id: 19, type: 'v2',
+    bonds: [{ top: 8, left: 5, right: null, ans: 3 }, { top: 10, left: null, right: 2, ans: 8 }, { top: null, left: 7, right: 3, ans: 10 }],
+    tf: [{ text: '1 + 9 = 10.', ans: 'Đ' }, { text: '8 - 3 = 4.', ans: 'S' }, { text: '4 + 3 = 7.', ans: 'Đ' }, { text: '9 - 9 = 1.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [4, null, 6, 7, null, 9], ans: [5, 8] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
+    spatial: {
+      items: [{ name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Hình tròn', shape: 'circle', col: '#38bdf8' }],
+      qs: [
+        { q: 'Bên trái Ngôi sao là hình nào?', opts: ['Quả táo', 'Ngôi sao', 'Hình tròn'], ans: 0 },
+        { q: 'Ngôi sao nằm ở vị trí nào?', opts: ['Ở giữa Quả táo và Hình tròn', 'Ngoài cùng bên trái', 'Ngoài cùng bên phải'], ans: 0 }
+      ]
     },
-    {
-      id: 20,
-      bonds: [{ top: 8, left: 3, right: null, ans: 5 }, { top: 10, left: null, right: 6, ans: 4 }, { top: null, left: 7, right: 2, ans: 9 }],
-      tf: [{ text: 'Số lớn nhất có một chữ số là 9.', ans: 'Đ' }, { text: '4 + 6 = 10.', ans: 'Đ' }, { text: '10 - 7 = 4.', ans: 'S' }, { text: '8 - 0 = 0.', ans: 'S' }],
-      seq: [{ label: 'Đếm xuôi:', arr: [5, 6, null, 8, null, 10], ans: [7, 9] }, { label: 'Đếm ngược:', arr: [7, null, 5, 4, null, 2], ans: [6, 3] }],
-      spatial: {
-        items: [{ name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Hình vuông', shape: 'square', col: '#38bdf8' }],
-        qs: [
-          { q: 'Quả táo ở vị trí nào?', opts: ['Ở giữa Ngôi sao và Hình vuông', 'Bên trái Ngôi sao', 'Bên phải Hình vuông'], ans: 0 },
-          { q: 'Bên trái Quả táo là hình nào?', opts: ['Ngôi sao', 'Quả táo', 'Hình vuông'], ans: 0 }
-        ]
-      },
-      pattern: { seq: ['circle', 'triangle', 'circle', 'triangle', 'circle'], opts: ['circle', 'triangle', 'square'], ans: 1 },
-      chains: [{ start: 3, steps: [{ op: '+ 4', ans: 7 }, { op: '+ 3', ans: 10 }, { op: '- 2', ans: 8 }] }, { start: 9, steps: [{ op: '- 6', ans: 3 }, { op: '+ 5', ans: 8 }, { op: '- 4', ans: 4 }] }],
-      targetPick: { target: 10, cards: [{ expr: '9 + 1', ok: true }, { expr: '4 + 6', ok: true }, { expr: '7 + 2', ok: false }, { expr: '8 + 2', ok: true }, { expr: '6 + 3', ok: false }, { expr: '3 + 7', ok: true }] },
-      wordProb: { text: 'Bình có 10 viên bi, Bình cho bạn 4 viên bi. Hỏi Bình còn lại bao nhiêu viên bi?', a: 10, op: '-', b: 4, res: 6 }
-    }
-  ].map(x => ({ ...x, type: 'v2' })),
-  // 10 NEW MATH EXAMS (21 - 30: MIX OF V1 & V2)
+    pattern: { seq: ['square', 'square', 'star', 'square', 'square'], opts: ['square', 'circle', 'star'], ans: 2 },
+    chains: [{ start: 5, steps: [{ op: '+ 5', ans: 10 }, { op: '- 6', ans: 4 }, { op: '+ 4', ans: 8 }] }, { start: 10, steps: [{ op: '- 3', ans: 7 }, { op: '- 5', ans: 2 }, { op: '+ 7', ans: 9 }] }],
+    targetPick: { target: 9, cards: [{ expr: '8 + 1', ok: true }, { expr: '10 - 1', ok: true }, { expr: '7 + 3', ok: false }, { expr: '4 + 5', ok: true }, { expr: '6 + 2', ok: false }, { expr: '3 + 6', ok: true }] },
+    wordProb: { text: 'Quang Đại gấp được 4 chiếc thuyền giấy, chị gấp thêm 6 chiếc nữa. Hỏi hai chị em gấp được tất cả bao nhiêu chiếc thuyền giấy?', a: 4, op: '+', b: 6, res: 10 }
+  },
+  {
+    id: 20, type: 'v2',
+    bonds: [{ top: 9, left: 4, right: null, ans: 5 }, { top: 7, left: null, right: 6, ans: 1 }, { top: null, left: 2, right: 8, ans: 10 }],
+    tf: [{ text: 'Số lớn nhất có 1 chữ số là 9.', ans: 'Đ' }, { text: '7 + 2 = 10.', ans: 'S' }, { text: '10 - 4 = 6.', ans: 'Đ' }, { text: '5 + 4 = 8.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [5, null, 7, 8, null, 10], ans: [6, 9] }, { label: 'Đếm ngược:', arr: [7, 6, null, 4, null, 2], ans: [5, 3] }],
+    spatial: {
+      items: [{ name: 'Hình vuông', shape: 'square', col: '#0284c7' }, { name: 'Hình tròn', shape: 'circle', col: '#ef4444' }, { name: 'Bông hoa', shape: 'flower', col: '#22c55e' }],
+      qs: [
+        { q: 'Bên phải Hình tròn là hình nào?', opts: ['Hình vuông', 'Hình tròn', 'Bông hoa'], ans: 2 },
+        { q: 'Hình nào nằm ở giữa Hình vuông và Bông hoa?', opts: ['Hình vuông', 'Hình tròn', 'Bông hoa'], ans: 1 }
+      ]
+    },
+    pattern: { seq: ['triangle', 'circle', 'triangle', 'circle', 'triangle'], opts: ['triangle', 'circle', 'square'], ans: 1 },
+    chains: [{ start: 3, steps: [{ op: '+ 7', ans: 10 }, { op: '- 4', ans: 6 }, { op: '+ 3', ans: 9 }] }, { start: 8, steps: [{ op: '- 6', ans: 2 }, { op: '+ 5', ans: 7 }, { op: '- 2', ans: 5 }] }],
+    targetPick: { target: 6, cards: [{ expr: '10 - 4', ok: true }, { expr: '5 + 1', ok: true }, { expr: '9 - 2', ok: false }, { expr: '8 - 2', ok: true }, { expr: '3 + 4', ok: false }, { expr: '6 - 0', ok: true }] },
+    wordProb: { text: 'Trên đĩa có 9 cái bánh, bé ăn 2 cái bánh. Hỏi trên đĩa còn lại bao nhiêu cái bánh?', a: 9, op: '-', b: 2, res: 7 }
+  },
+  // 10 ĐỀ TOÁN MỞ RỘNG (ĐỀ 21 - ĐỀ 30: ĐAN XEN V1 & V2)
   {
     id: 21, type: 'v1',
-    count: [{ shape: 'apple', n: 7, col: '#ef4444' }, { shape: 'star', n: 6, col: '#facc15' }, { shape: 'circle', n: 10, col: '#38bdf8' }],
+    count: [{ shape: 'apple', n: 8, col: '#ef4444' }, { shape: 'star', n: 5, col: '#facc15' }, { shape: 'circle', n: 9, col: '#38bdf8' }],
     nums: [2, 9, 0, 7, 4], order: 'asc',
     fillEqs: [
-      { pre: '3 + ', post: ' = 9', ans: 6 },
-      { pre: '', post: ' + 5 = 10', ans: 5 },
-      { pre: '8 - ', post: ' = 6', ans: 2 },
-      { pre: '', post: ' - 4 = 5', ans: 9 }
+      { pre: '3 + ', post: ' = 8', ans: 5 },
+      { pre: '', post: ' + 4 = 10', ans: 6 },
+      { pre: '9 - ', post: ' = 5', ans: 4 },
+      { pre: '', post: ' - 2 = 6', ans: 8 }
     ],
     geom: {
       fig: 'house_1',
@@ -1517,98 +1515,46 @@ const MATH_EXAMS = [
       ]
     },
     calc2: [
-      { expr: '1 + 4 + 5', ans: 10 },
-      { expr: '10 - 5 + 3', ans: 8 },
-      { expr: '8 - 2 - 4', ans: 2 },
-      { expr: '5 + 4 - 6', ans: 3 }
+      { expr: '3 + 3 + 4', ans: 10 },
+      { expr: '8 - 2 + 3', ans: 9 },
+      { expr: '10 - 5 - 2', ans: 3 },
+      { expr: '7 + 2 - 5', ans: 4 }
     ],
     cmp: [
-      { l: '9', r: '6', ans: '>' },
-      { l: '3 + 5', r: '8', ans: '=' },
-      { l: '10 - 3', r: '6', ans: '>' },
-      { l: '4 + 2', r: '9 - 2', ans: '<' }
+      { l: '8', r: '3', ans: '>' },
+      { l: '4 + 5', r: '10', ans: '<' },
+      { l: '10 - 3', r: '7', ans: '=' },
+      { l: '5 + 3', r: '9 - 2', ans: '>' }
     ],
-    picEq: { op: '+', a: 6, b: 4, res: 10, shape: 'apple', col: '#ef4444' },
-    makeNums: [2, 4, 6, 8, 10]
+    picEq: { op: '+', a: 5, b: 2, res: 7, shape: 'apple', col: '#ef4444' },
+    makeNums: [2, 4, 6, 3, 9]
   },
   {
     id: 22, type: 'v2',
-    bonds: [{ top: 9, left: 4, right: null, ans: 5 }, { top: 10, left: null, right: 3, ans: 7 }, { top: null, left: 6, right: 2, ans: 8 }],
-    tf: [{ text: 'Số liền trước của 10 là 9.', ans: 'Đ' }, { text: '3 + 6 = 8.', ans: 'S' }, { text: '7 - 5 = 2.', ans: 'Đ' }, { text: '8 + 0 = 0.', ans: 'S' }],
-    seq: [{ label: 'Đếm xuôi:', arr: [2, 3, null, 5, null, 7], ans: [4, 6] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
+    bonds: [{ top: 10, left: 6, right: null, ans: 4 }, { top: 8, left: null, right: 3, ans: 5 }, { top: null, left: 6, right: 3, ans: 9 }],
+    tf: [{ text: '7 + 3 = 10.', ans: 'Đ' }, { text: '9 - 5 = 3.', ans: 'S' }, { text: 'Số liền sau của 5 là 6.', ans: 'Đ' }, { text: '8 bé hơn 4.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [1, null, 3, 4, null, 6], ans: [2, 5] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
     spatial: {
-      items: [{ name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }],
+      items: [{ name: 'Hình tròn', shape: 'circle', col: '#38bdf8' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }],
       qs: [
-        { q: 'Hình nào nằm ở giữa Quả táo và Ngôi sao?', opts: ['Quả táo', 'Hình vuông', 'Ngôi sao'], ans: 1 },
-        { q: 'Bên trái Hình vuông là hình nào?', opts: ['Quả táo', 'Hình vuông', 'Ngôi sao'], ans: 0 }
+        { q: 'Hình nào nằm ở giữa Hình tròn và Ngôi sao?', opts: ['Hình tròn', 'Quả táo', 'Ngôi sao'], ans: 1 },
+        { q: 'Bên phải Quả táo là hình nào?', opts: ['Hình tròn', 'Quả táo', 'Ngôi sao'], ans: 2 }
       ]
     },
-    pattern: { seq: ['star', 'circle', 'star', 'circle', 'star'], opts: ['circle', 'star', 'square'], ans: 0 },
-    chains: [{ start: 3, steps: [{ op: '+ 4', ans: 7 }, { op: '- 2', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 8, steps: [{ op: '- 3', ans: 5 }, { op: '+ 4', ans: 9 }, { op: '- 6', ans: 3 }] }],
-    targetPick: { target: 6, cards: [{ expr: '2 + 4', ok: true }, { expr: '10 - 4', ok: true }, { expr: '5 + 2', ok: false }, { expr: '9 - 3', ok: true }, { expr: '8 - 3', ok: false }, { expr: '6 + 0', ok: true }] },
-    wordProb: { text: 'Quang Đại có 4 chiếc ô tô đồ chơi, bố mua thêm cho con 5 chiếc nữa. Hỏi Quang Đại có tất cả bao nhiêu chiếc ô tô đồ chơi?', a: 4, op: '+', b: 5, res: 9 }
+    pattern: { seq: ['apple', 'star', 'apple', 'star', 'apple'], opts: ['apple', 'star', 'circle'], ans: 1 },
+    chains: [{ start: 4, steps: [{ op: '+ 4', ans: 8 }, { op: '- 3', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 9, steps: [{ op: '- 4', ans: 5 }, { op: '+ 2', ans: 7 }, { op: '- 5', ans: 2 }] }],
+    targetPick: { target: 8, cards: [{ expr: '6 + 2', ok: true }, { expr: '10 - 2', ok: true }, { expr: '5 + 4', ok: false }, { expr: '5 + 3', ok: true }, { expr: '9 - 2', ok: false }, { expr: '4 + 4', ok: true }] },
+    wordProb: { text: 'Quang Đại đọc được 4 trang sách buổi sáng và 5 trang buổi tối. Hỏi cả ngày Quang Đại đọc được bao nhiêu trang sách?', a: 4, op: '+', b: 5, res: 9 }
   },
   {
     id: 23, type: 'v1',
-    count: [{ shape: 'flower', n: 8, col: '#ec4899' }, { shape: 'square', n: 4, col: '#22c55e' }, { shape: 'triangle', n: 9, col: '#f59e0b' }],
-    nums: [6, 1, 10, 3, 8], order: 'desc',
+    count: [{ shape: 'flower', n: 6, col: '#ec4899' }, { shape: 'square', n: 9, col: '#22c55e' }, { shape: 'triangle', n: 7, col: '#f59e0b' }],
+    nums: [8, 1, 10, 3, 6], order: 'desc',
     fillEqs: [
-      { pre: '6 + ', post: ' = 9', ans: 3 },
-      { pre: '', post: ' + 8 = 10', ans: 2 },
-      { pre: '7 - ', post: ' = 3', ans: 4 },
-      { pre: '', post: ' - 5 = 5', ans: 10 }
-    ],
-    geom: {
-      fig: 'train_1',
-      title: 'Quan sát đoàn tàu bên và điền số thích hợp:',
-      fields: [
-        { label: 'Hình tròn', ans: 3 },
-        { label: 'Hình tam giác', ans: 1 },
-        { label: 'Hình vuông', ans: 1 },
-        { label: 'Hình chữ nhật', ans: 2 }
-      ]
-    },
-    calc2: [
-      { expr: '2 + 6 + 1', ans: 9 },
-      { expr: '9 - 4 + 5', ans: 10 },
-      { expr: '10 - 7 - 2', ans: 1 },
-      { expr: '4 + 4 - 3', ans: 5 }
-    ],
-    cmp: [
-      { l: '5', r: '8', ans: '<' },
-      { l: '6 + 2', r: '9', ans: '<' },
-      { l: '7 - 0', r: '7', ans: '=' },
-      { l: '5 + 3', r: '10 - 3', ans: '>' }
-    ],
-    picEq: { op: '-', a: 9, b: 3, res: 6, shape: 'star', col: '#facc15' },
-    makeNums: [1, 3, 4, 7, 10]
-  },
-  {
-    id: 24, type: 'v2',
-    bonds: [{ top: 8, left: 2, right: null, ans: 6 }, { top: 7, left: null, right: 4, ans: 3 }, { top: null, left: 5, right: 4, ans: 9 }],
-    tf: [{ text: '5 + 5 = 10.', ans: 'Đ' }, { text: '9 - 3 = 5.', ans: 'S' }, { text: '0 bé hơn 1.', ans: 'Đ' }, { text: '4 + 3 = 8.', ans: 'S' }],
-    seq: [{ label: 'Đếm xuôi:', arr: [0, 1, null, 3, null, 5], ans: [2, 4] }, { label: 'Đếm ngược:', arr: [9, null, 7, 6, null, 4], ans: [8, 5] }],
-    spatial: {
-      items: [{ name: 'Hình tròn', shape: 'circle', col: '#14b8a6' }, { name: 'Tam giác', shape: 'triangle', col: '#f97316' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
-      qs: [
-        { q: 'Bên phải Tam giác là hình nào?', opts: ['Hình tròn', 'Tam giác', 'Bông hoa'], ans: 2 },
-        { q: 'Hình ở ngoài cùng bên trái là hình nào?', opts: ['Hình tròn', 'Tam giác', 'Bông hoa'], ans: 0 }
-      ]
-    },
-    pattern: { seq: ['square', 'circle', 'square', 'circle', 'square'], opts: ['triangle', 'circle', 'square'], ans: 1 },
-    chains: [{ start: 5, steps: [{ op: '+ 3', ans: 8 }, { op: '- 5', ans: 3 }, { op: '+ 6', ans: 9 }] }, { start: 10, steps: [{ op: '- 6', ans: 4 }, { op: '+ 4', ans: 8 }, { op: '- 2', ans: 6 }] }],
-    targetPick: { target: 9, cards: [{ expr: '5 + 4', ok: true }, { expr: '10 - 1', ok: true }, { expr: '6 + 2', ok: false }, { expr: '7 + 2', ok: true }, { expr: '4 + 4', ok: false }, { expr: '3 + 6', ok: true }] },
-    wordProb: { text: 'Trong rổ có 10 quả trứng, mẹ lấy 6 quả để rán. Hỏi trong rổ còn lại bao nhiêu quả trứng?', a: 10, op: '-', b: 6, res: 4 }
-  },
-  {
-    id: 25, type: 'v1',
-    count: [{ shape: 'diamond', n: 10, col: '#a855f7' }, { shape: 'apple', n: 5, col: '#ef4444' }, { shape: 'star', n: 7, col: '#facc15' }],
-    nums: [8, 2, 5, 10, 1], order: 'asc',
-    fillEqs: [
-      { pre: '7 + ', post: ' = 9', ans: 2 },
-      { pre: '', post: ' + 6 = 10', ans: 4 },
-      { pre: '9 - ', post: ' = 4', ans: 5 },
-      { pre: '', post: ' - 3 = 5', ans: 8 }
+      { pre: '6 + ', post: ' = 10', ans: 4 },
+      { pre: '', post: ' + 5 = 8', ans: 3 },
+      { pre: '10 - ', post: ' = 4', ans: 6 },
+      { pre: '', post: ' - 3 = 7', ans: 10 }
     ],
     geom: {
       fig: 'robot_1',
@@ -1621,46 +1567,546 @@ const MATH_EXAMS = [
       ]
     },
     calc2: [
-      { expr: '3 + 3 + 4', ans: 10 },
-      { expr: '8 - 6 + 7', ans: 9 },
-      { expr: '9 - 3 - 4', ans: 2 },
-      { expr: '6 + 2 - 5', ans: 3 }
+      { expr: '2 + 6 + 1', ans: 9 },
+      { expr: '9 - 4 + 5', ans: 10 },
+      { expr: '8 - 3 - 4', ans: 1 },
+      { expr: '6 + 4 - 7', ans: 3 }
     ],
     cmp: [
-      { l: '10', r: '7', ans: '>' },
-      { l: '4 + 4', r: '8', ans: '=' },
-      { l: '9 - 6', r: '4', ans: '<' },
-      { l: '2 + 5', r: '10 - 3', ans: '=' }
+      { l: '5', r: '8', ans: '<' },
+      { l: '7 + 2', r: '9', ans: '=' },
+      { l: '10 - 6', r: '5', ans: '<' },
+      { l: '4 + 4', r: '9 - 1', ans: '=' }
     ],
-    picEq: { op: '+', a: 7, b: 2, res: 9, shape: 'circle', col: '#38bdf8' },
-    makeNums: [2, 3, 5, 7, 9]
+    picEq: { op: '-', a: 9, b: 3, res: 6, shape: 'star', col: '#facc15' },
+    makeNums: [1, 5, 6, 4, 10]
+  },
+  {
+    id: 24, type: 'v2',
+    bonds: [{ top: 9, left: 3, right: null, ans: 6 }, { top: 7, left: null, right: 5, ans: 2 }, { top: null, left: 4, right: 6, ans: 10 }],
+    tf: [{ text: '8 + 2 = 10.', ans: 'Đ' }, { text: '6 - 4 = 3.', ans: 'S' }, { text: 'Số liền trước của 7 là 6.', ans: 'Đ' }, { text: '10 - 0 = 0.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [3, 4, null, 6, null, 8], ans: [5, 7] }, { label: 'Đếm ngược:', arr: [9, null, 7, 6, null, 4], ans: [8, 5] }],
+    spatial: {
+      items: [{ name: 'Tam giác', shape: 'triangle', col: '#22c55e' }, { name: 'Hình vuông', shape: 'square', col: '#f97316' }, { name: 'Hình tròn', shape: 'circle', col: '#0284c7' }],
+      qs: [
+        { q: 'Bên trái Hình vuông là hình nào?', opts: ['Tam giác', 'Hình vuông', 'Hình tròn'], ans: 0 },
+        { q: 'Hình ở ngoài cùng bên phải là hình nào?', opts: ['Tam giác', 'Hình vuông', 'Hình tròn'], ans: 2 }
+      ]
+    },
+    pattern: { seq: ['circle', 'square', 'circle', 'square', 'circle'], opts: ['square', 'triangle', 'circle'], ans: 0 },
+    chains: [{ start: 2, steps: [{ op: '+ 7', ans: 9 }, { op: '- 5', ans: 4 }, { op: '+ 6', ans: 10 }] }, { start: 10, steps: [{ op: '- 6', ans: 4 }, { op: '+ 5', ans: 9 }, { op: '- 3', ans: 6 }] }],
+    targetPick: { target: 7, cards: [{ expr: '5 + 2', ok: true }, { expr: '10 - 3', ok: true }, { expr: '4 + 4', ok: false }, { expr: '8 - 1', ok: true }, { expr: '6 + 2', ok: false }, { expr: '6 + 1', ok: true }] },
+    wordProb: { text: 'Trong rổ có 10 quả cam, mẹ lấy 3 quả để vắt nước. Hỏi trong rổ còn lại bao nhiêu quả cam?', a: 10, op: '-', b: 3, res: 7 }
+  },
+  {
+    id: 25, type: 'v1',
+    count: [{ shape: 'diamond', n: 7, col: '#9333ea' }, { shape: 'apple', n: 10, col: '#ef4444' }, { shape: 'star', n: 4, col: '#facc15' }],
+    nums: [5, 2, 9, 0, 8], order: 'asc',
+    fillEqs: [
+      { pre: '4 + ', post: ' = 9', ans: 5 },
+      { pre: '', post: ' + 2 = 10', ans: 8 },
+      { pre: '8 - ', post: ' = 3', ans: 5 },
+      { pre: '', post: ' - 4 = 5', ans: 9 }
+    ],
+    geom: {
+      fig: 'tree_1',
+      title: 'Quan sát bức tranh bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tam giác', ans: 3 },
+        { label: 'Hình tròn', ans: 1 },
+        { label: 'Hình vuông', ans: 2 },
+        { label: 'Hình chữ nhật', ans: 1 }
+      ]
+    },
+    calc2: [
+      { expr: '1 + 4 + 5', ans: 10 },
+      { expr: '10 - 6 + 4', ans: 8 },
+      { expr: '9 - 2 - 6', ans: 1 },
+      { expr: '5 + 4 - 3', ans: 6 }
+    ],
+    cmp: [
+      { l: '9', r: '6', ans: '>' },
+      { l: '3 + 7', r: '10', ans: '=' },
+      { l: '8 - 5', r: '4', ans: '<' },
+      { l: '6 + 2', r: '10 - 3', ans: '>' }
+    ],
+    picEq: { op: '+', a: 4, b: 4, res: 8, shape: 'circle', col: '#14b8a6' },
+    makeNums: [3, 5, 8, 2, 7]
   },
   {
     id: 26, type: 'v2',
-    bonds: [{ top: 10, left: 6, right: null, ans: 4 }, { top: 9, left: null, right: 7, ans: 2 }, { top: null, left: 3, right: 5, ans: 8 }],
-    tf: [{ text: 'Số liền sau của 5 là 6.', ans: 'Đ' }, { text: '10 - 4 = 5.', ans: 'S' }, { text: '6 + 4 = 10.', ans: 'Đ' }, { text: '7 - 2 = 4.', ans: 'S' }],
-    seq: [{ label: 'Đếm xuôi:', arr: [4, null, 6, 7, null, 9], ans: [5, 8] }, { label: 'Đếm ngược:', arr: [8, 7, null, 5, null, 3], ans: [6, 4] }],
+    bonds: [{ top: 8, left: 2, right: null, ans: 6 }, { top: 10, left: null, right: 7, ans: 3 }, { top: null, left: 5, right: 4, ans: 9 }],
+    tf: [{ text: '4 + 6 = 10.', ans: 'Đ' }, { text: '9 - 6 = 2.', ans: 'S' }, { text: '5 + 3 = 8.', ans: 'Đ' }, { text: '7 lớn hơn 9.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [0, 1, null, 3, null, 5], ans: [2, 4] }, { label: 'Đếm ngược:', arr: [8, 7, null, 5, null, 3], ans: [6, 4] }],
     spatial: {
-      items: [{ name: 'Hình thoi', shape: 'diamond', col: '#a855f7' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }],
+      items: [{ name: 'Bông hoa', shape: 'flower', col: '#ec4899' }, { name: 'Hình thoi', shape: 'diamond', col: '#a855f7' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }],
       qs: [
-        { q: 'Hình nào nằm ở giữa Hình thoi và Quả táo?', opts: ['Hình thoi', 'Ngôi sao', 'Quả táo'], ans: 1 },
-        { q: 'Bên phải Ngôi sao là hình nào?', opts: ['Hình thoi', 'Ngôi sao', 'Quả táo'], ans: 2 }
+        { q: 'Hình nào nằm ở giữa Bông hoa và Quả táo?', opts: ['Bông hoa', 'Hình thoi', 'Quả táo'], ans: 1 },
+        { q: 'Bên phải Hình thoi là hình nào?', opts: ['Bông hoa', 'Hình thoi', 'Quả táo'], ans: 2 }
       ]
     },
-    pattern: { seq: ['apple', 'apple', 'star', 'apple', 'apple'], opts: ['apple', 'star', 'circle'], ans: 1 },
-    chains: [{ start: 2, steps: [{ op: '+ 6', ans: 8 }, { op: '- 4', ans: 4 }, { op: '+ 6', ans: 10 }] }, { start: 9, steps: [{ op: '- 5', ans: 4 }, { op: '+ 3', ans: 7 }, { op: '- 4', ans: 3 }] }],
-    targetPick: { target: 8, cards: [{ expr: '4 + 4', ok: true }, { expr: '10 - 2', ok: true }, { expr: '5 + 2', ok: false }, { expr: '6 + 2', ok: true }, { expr: '9 - 2', ok: false }, { expr: '3 + 5', ok: true }] },
-    wordProb: { text: 'Trong vườn có 3 cây cam và 6 cây bưởi. Hỏi trong vườn có tất cả bao nhiêu cây cam và cây bưởi?', a: 3, op: '+', b: 6, res: 9 }
+    pattern: { seq: ['star', 'star', 'square', 'star', 'star'], opts: ['star', 'circle', 'square'], ans: 2 },
+    chains: [{ start: 3, steps: [{ op: '+ 5', ans: 8 }, { op: '- 4', ans: 4 }, { op: '+ 6', ans: 10 }] }, { start: 8, steps: [{ op: '- 3', ans: 5 }, { op: '+ 4', ans: 9 }, { op: '- 7', ans: 2 }] }],
+    targetPick: { target: 9, cards: [{ expr: '7 + 2', ok: true }, { expr: '10 - 1', ok: true }, { expr: '5 + 3', ok: false }, { expr: '6 + 3', ok: true }, { expr: '8 + 2', ok: false }, { expr: '5 + 4', ok: true }] },
+    wordProb: { text: 'Hà có 7 bông hoa, Lan tặng Hà thêm 3 bông hoa nữa. Hỏi Hà có tất cả bao nhiêu bông hoa?', a: 7, op: '+', b: 3, res: 10 }
   },
   {
     id: 27, type: 'v1',
-    count: [{ shape: 'circle', n: 8, col: '#0284c7' }, { shape: 'triangle', n: 5, col: '#16a34a' }, { shape: 'square', n: 9, col: '#ea580c' }],
-    nums: [3, 9, 4, 0, 7], order: 'desc',
+    count: [{ shape: 'circle', n: 6, col: '#0284c7' }, { shape: 'triangle', n: 10, col: '#16a34a' }, { shape: 'square', n: 8, col: '#ea580c' }],
+    nums: [9, 3, 7, 1, 5], order: 'desc',
+    fillEqs: [
+      { pre: '5 + ', post: ' = 9', ans: 4 },
+      { pre: '', post: ' + 6 = 9', ans: 3 },
+      { pre: '10 - ', post: ' = 2', ans: 8 },
+      { pre: '', post: ' - 5 = 4', ans: 9 }
+    ],
+    geom: {
+      fig: 'rocket_1',
+      title: 'Quan sát chiếc tên lửa bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tam giác', ans: 3 },
+        { label: 'Hình tròn', ans: 2 },
+        { label: 'Hình chữ nhật', ans: 1 }
+      ]
+    },
+    calc2: [
+      { expr: '4 + 3 + 3', ans: 10 },
+      { expr: '7 - 3 + 5', ans: 9 },
+      { expr: '10 - 2 - 6', ans: 2 },
+      { expr: '8 + 1 - 4', ans: 5 }
+    ],
+    cmp: [
+      { l: '7', r: '10', ans: '<' },
+      { l: '5 + 4', r: '9', ans: '=' },
+      { l: '9 - 3', r: '5', ans: '>' },
+      { l: '3 + 4', r: '10 - 2', ans: '<' }
+    ],
+    picEq: { op: '-', a: 8, b: 5, res: 3, shape: 'square', col: '#22c55e' },
+    makeNums: [2, 3, 5, 7, 10]
+  },
+  {
+    id: 28, type: 'v2',
+    bonds: [{ top: 10, left: 4, right: null, ans: 6 }, { top: 9, left: null, right: 7, ans: 2 }, { top: null, left: 3, right: 5, ans: 8 }],
+    tf: [{ text: '9 - 4 = 5.', ans: 'Đ' }, { text: '3 + 6 = 10.', ans: 'S' }, { text: '10 - 5 = 5.', ans: 'Đ' }, { text: 'Số bé nhất trong 4, 1, 8 là 4.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [4, 5, null, 7, null, 9], ans: [6, 8] }, { label: 'Đếm ngược:', arr: [7, null, 5, 4, null, 2], ans: [6, 3] }],
+    spatial: {
+      items: [{ name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Tam giác', shape: 'triangle', col: '#22c55e' }, { name: 'Hình vuông', shape: 'square', col: '#38bdf8' }],
+      qs: [
+        { q: 'Bên trái Tam giác là hình nào?', opts: ['Ngôi sao', 'Tam giác', 'Hình vuông'], ans: 0 },
+        { q: 'Hình ở ngoài cùng bên phải là hình nào?', opts: ['Ngôi sao', 'Tam giác', 'Hình vuông'], ans: 2 }
+      ]
+    },
+    pattern: { seq: ['triangle', 'square', 'triangle', 'square', 'triangle'], opts: ['square', 'triangle', 'circle'], ans: 0 },
+    chains: [{ start: 6, steps: [{ op: '+ 3', ans: 9 }, { op: '- 5', ans: 4 }, { op: '+ 4', ans: 8 }] }, { start: 10, steps: [{ op: '- 8', ans: 2 }, { op: '+ 7', ans: 9 }, { op: '- 4', ans: 5 }] }],
+    targetPick: { target: 6, cards: [{ expr: '4 + 2', ok: true }, { expr: '9 - 3', ok: true }, { expr: '7 - 2', ok: false }, { expr: '10 - 4', ok: true }, { expr: '5 + 2', ok: false }, { expr: '3 + 3', ok: true }] },
+    wordProb: { text: 'Trong chuồng có 8 chú thỏ, có 2 chú chạy ra vườn ăn cỏ. Hỏi trong chuồng còn lại bao nhiêu chú thỏ?', a: 8, op: '-', b: 2, res: 6 }
+  },
+  {
+    id: 29, type: 'v1',
+    count: [{ shape: 'star', n: 7, col: '#facc15' }, { shape: 'flower', n: 10, col: '#ec4899' }, { shape: 'diamond', n: 6, col: '#0d9488' }],
+    nums: [3, 10, 1, 8, 5], order: 'asc',
     fillEqs: [
       { pre: '2 + ', post: ' = 9', ans: 7 },
-      { pre: '', post: ' + 7 = 10', ans: 3 },
-      { pre: '10 - ', post: ' = 8', ans: 2 },
-      { pre: '', post: ' - 5 = 2', ans: 7 }
+      { pre: '', post: ' + 4 = 9', ans: 5 },
+      { pre: '9 - ', post: ' = 6', ans: 3 },
+      { pre: '', post: ' - 6 = 4', ans: 10 }
+    ],
+    geom: {
+      fig: 'mixed_1',
+      title: 'Quan sát các hình bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tròn', ans: 3 },
+        { label: 'Hình vuông', ans: 2 },
+        { label: 'Hình tam giác', ans: 2 },
+        { label: 'Hình chữ nhật', ans: 2 }
+      ]
+    },
+    calc2: [
+      { expr: '3 + 5 + 2', ans: 10 },
+      { expr: '8 - 5 + 6', ans: 9 },
+      { expr: '9 - 4 - 2', ans: 3 },
+      { expr: '7 + 3 - 8', ans: 2 }
+    ],
+    cmp: [
+      { l: '10', r: '9', ans: '>' },
+      { l: '6 + 3', r: '10', ans: '<' },
+      { l: '7 - 0', r: '7', ans: '=' },
+      { l: '4 + 5', r: '10 - 1', ans: '=' }
+    ],
+    picEq: { op: '+', a: 6, b: 4, res: 10, shape: 'apple', col: '#ef4444' },
+    makeNums: [1, 4, 5, 9, 6]
+  },
+  {
+    id: 30, type: 'v2',
+    bonds: [{ top: 10, left: 5, right: null, ans: 5 }, { top: 8, left: null, right: 6, ans: 2 }, { top: null, left: 7, right: 2, ans: 9 }],
+    tf: [{ text: 'Số liền sau của 7 là 8.', ans: 'Đ' }, { text: '6 + 4 = 9.', ans: 'S' }, { text: '10 - 7 = 3.', ans: 'Đ' }, { text: '8 - 2 = 5.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [5, 6, null, 8, null, 10], ans: [7, 9] }, { label: 'Đếm ngược:', arr: [9, 8, null, 6, null, 4], ans: [7, 5] }],
+    spatial: {
+      items: [{ name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Hình tròn', shape: 'circle', col: '#38bdf8' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
+      qs: [
+        { q: 'Hình tròn nằm ở vị trí nào?', opts: ['Ở giữa Quả táo và Bông hoa', 'Bên trái Quả táo', 'Bên phải Bông hoa'], ans: 0 },
+        { q: 'Bên phải Hình tròn là hình nào?', opts: ['Quả táo', 'Hình tròn', 'Bông hoa'], ans: 2 }
+      ]
+    },
+    pattern: { seq: ['circle', 'flower', 'circle', 'flower', 'circle'], opts: ['circle', 'flower', 'star'], ans: 1 },
+    chains: [{ start: 1, steps: [{ op: '+ 8', ans: 9 }, { op: '- 4', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 9, steps: [{ op: '- 3', ans: 6 }, { op: '- 4', ans: 2 }, { op: '+ 6', ans: 8 }] }],
+    targetPick: { target: 10, cards: [{ expr: '9 + 1', ok: true }, { expr: '5 + 5', ok: true }, { expr: '6 + 3', ok: false }, { expr: '8 + 2', ok: true }, { expr: '7 + 2', ok: false }, { expr: '4 + 6', ok: true }] },
+    wordProb: { text: 'Quang Đại có 5 quyển truyện tranh, bố mua tặng thêm 5 quyển nữa. Hỏi Quang Đại có tất cả bao nhiêu quyển truyện tranh?', a: 5, op: '+', b: 5, res: 10 }
+  },
+  // 7 ĐỀ TOÁN CẬP NHẬT TỪ BỘ ĐỀ BẢN IN WORD (ĐỀ 31 - ĐỀ 37)
+  {
+    id: 31, type: 'v1',
+    count: [{ shape: 'apple', n: 7, col: '#ef4444' }, { shape: 'star', n: 9, col: '#facc15' }, { shape: 'circle', n: 5, col: '#38bdf8' }],
+    nums: [3, 8, 1, 10, 5], order: 'asc',
+    fillEqs: [
+      { pre: '4 + ', post: ' = 9', ans: 5 },
+      { pre: '', post: ' + 3 = 8', ans: 5 },
+      { pre: '10 - ', post: ' = 6', ans: 4 },
+      { pre: '', post: ' - 2 = 5', ans: 7 }
+    ],
+    geom: {
+      fig: 'house_1',
+      title: 'Quan sát ngôi nhà bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tam giác', ans: 1 },
+        { label: 'Hình tròn', ans: 2 },
+        { label: 'Hình vuông', ans: 1 },
+        { label: 'Hình chữ nhật', ans: 1 }
+      ]
+    },
+    calc2: [
+      { expr: '2 + 3 + 5', ans: 10 },
+      { expr: '9 - 3 + 2', ans: 8 },
+      { expr: '10 - 4 - 2', ans: 4 },
+      { expr: '6 + 4 - 3', ans: 7 }
+    ],
+    cmp: [
+      { l: '7', r: '5', ans: '>' },
+      { l: '4 + 3', r: '8', ans: '<' },
+      { l: '9 - 2', r: '7', ans: '=' },
+      { l: '6 + 2', r: '10 - 3', ans: '>' }
+    ],
+    picEq: { op: '+', a: 4, b: 3, res: 7, shape: 'apple', col: '#ef4444' },
+    makeNums: [3, 7, 2, 6, 9]
+  },
+  {
+    id: 32, type: 'v1',
+    count: [{ shape: 'flower', n: 8, col: '#ec4899' }, { shape: 'square', n: 6, col: '#22c55e' }, { shape: 'triangle', n: 10, col: '#f59e0b' }],
+    nums: [9, 2, 6, 0, 7], order: 'desc',
+    fillEqs: [
+      { pre: '5 + ', post: ' = 10', ans: 5 },
+      { pre: '', post: ' + 4 = 7', ans: 3 },
+      { pre: '9 - ', post: ' = 4', ans: 5 },
+      { pre: '', post: ' - 5 = 3', ans: 8 }
+    ],
+    geom: {
+      fig: 'blocks_1',
+      title: 'Quan sát các khối hình bên và điền số thích hợp:',
+      fields: [
+        { label: 'Khối lập phương', ans: 3 },
+        { label: 'Khối hộp chữ nhật', ans: 2 }
+      ]
+    },
+    calc2: [
+      { expr: '3 + 4 + 2', ans: 9 },
+      { expr: '8 - 5 + 4', ans: 7 },
+      { expr: '10 - 2 - 5', ans: 3 },
+      { expr: '7 + 3 - 6', ans: 4 }
+    ],
+    cmp: [
+      { l: '8', r: '10', ans: '<' },
+      { l: '5 + 4', r: '9', ans: '=' },
+      { l: '10 - 4', r: '5', ans: '>' },
+      { l: '3 + 5', r: '9 - 2', ans: '>' }
+    ],
+    picEq: { op: '-', a: 8, b: 3, res: 5, shape: 'star', col: '#facc15' },
+    makeNums: [2, 5, 7, 3, 8]
+  },
+  {
+    id: 33, type: 'v1',
+    count: [{ shape: 'apple', n: 9, col: '#ef4444' }, { shape: 'diamond', n: 4, col: '#f97316' }, { shape: 'star', n: 7, col: '#facc15' }],
+    nums: [4, 9, 2, 7, 1], order: 'asc',
+    fillEqs: [
+      { pre: '3 + ', post: ' = 10', ans: 7 },
+      { pre: '', post: ' + 6 = 9', ans: 3 },
+      { pre: '8 - ', post: ' = 3', ans: 5 },
+      { pre: '', post: ' - 4 = 6', ans: 10 }
+    ],
+    geom: {
+      fig: 'train_1',
+      title: 'Quan sát đoàn tàu bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tròn', ans: 3 },
+        { label: 'Hình tam giác', ans: 1 },
+        { label: 'Hình vuông', ans: 1 },
+        { label: 'Hình chữ nhật', ans: 2 }
+      ]
+    },
+    calc2: [
+      { expr: '1 + 5 + 4', ans: 10 },
+      { expr: '10 - 6 + 3', ans: 7 },
+      { expr: '9 - 2 - 4', ans: 3 },
+      { expr: '4 + 5 - 7', ans: 2 }
+    ],
+    cmp: [
+      { l: '6', r: '9', ans: '<' },
+      { l: '2 + 6', r: '7', ans: '>' },
+      { l: '8 - 0', r: '8', ans: '=' },
+      { l: '4 + 4', r: '10 - 2', ans: '=' }
+    ],
+    picEq: { op: '+', a: 5, b: 4, res: 9, shape: 'circle', col: '#38bdf8' },
+    makeNums: [4, 6, 10, 2, 8]
+  },
+  {
+    id: 34, type: 'v1',
+    count: [{ shape: 'flower', n: 6, col: '#f59e0b' }, { shape: 'circle', n: 10, col: '#ef4444' }, { shape: 'apple', n: 3, col: '#f97316' }],
+    nums: [5, 0, 8, 3, 10], order: 'desc',
+    fillEqs: [
+      { pre: '6 + ', post: ' = 10', ans: 4 },
+      { pre: '', post: ' + 2 = 9', ans: 7 },
+      { pre: '7 - ', post: ' = 2', ans: 5 },
+      { pre: '', post: ' - 3 = 4', ans: 7 }
+    ],
+    geom: {
+      fig: 'mixed_1',
+      title: 'Quan sát các hình bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tròn', ans: 3 },
+        { label: 'Hình vuông', ans: 2 },
+        { label: 'Hình tam giác', ans: 2 },
+        { label: 'Hình chữ nhật', ans: 2 }
+      ]
+    },
+    calc2: [
+      { expr: '4 + 2 + 3', ans: 9 },
+      { expr: '7 - 4 + 6', ans: 9 },
+      { expr: '10 - 3 - 4', ans: 3 },
+      { expr: '8 + 2 - 5', ans: 5 }
+    ],
+    cmp: [
+      { l: '9', r: '7', ans: '>' },
+      { l: '3 + 6', r: '10', ans: '<' },
+      { l: '9 - 5', r: '4', ans: '=' },
+      { l: '7 - 2', r: '2 + 4', ans: '<' }
+    ],
+    picEq: { op: '-', a: 9, b: 4, res: 5, shape: 'apple', col: '#ef4444' },
+    makeNums: [1, 5, 6, 4, 10]
+  },
+  {
+    id: 35, type: 'v1',
+    count: [{ shape: 'flower', n: 8, col: '#38bdf8' }, { shape: 'circle', n: 5, col: '#334155' }, { shape: 'star', n: 9, col: '#facc15' }],
+    nums: [7, 4, 10, 2, 6], order: 'asc',
+    fillEqs: [
+      { pre: '2 + ', post: ' = 8', ans: 6 },
+      { pre: '', post: ' + 5 = 9', ans: 4 },
+      { pre: '10 - ', post: ' = 3', ans: 7 },
+      { pre: '', post: ' - 6 = 4', ans: 10 }
+    ],
+    geom: {
+      fig: 'tree_1',
+      title: 'Quan sát bức tranh bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tam giác', ans: 3 },
+        { label: 'Hình tròn', ans: 1 },
+        { label: 'Hình vuông', ans: 2 },
+        { label: 'Hình chữ nhật', ans: 1 }
+      ]
+    },
+    calc2: [
+      { expr: '5 + 2 + 3', ans: 10 },
+      { expr: '9 - 6 + 5', ans: 8 },
+      { expr: '8 - 3 - 2', ans: 3 },
+      { expr: '3 + 6 - 4', ans: 5 }
+    ],
+    cmp: [
+      { l: '10', r: '8', ans: '>' },
+      { l: '6 + 3', r: '8', ans: '>' },
+      { l: '10 - 5', r: '5', ans: '=' },
+      { l: '5 + 2', r: '9 - 1', ans: '<' }
+    ],
+    picEq: { op: '+', a: 6, b: 3, res: 9, shape: 'square', col: '#22c55e' },
+    makeNums: [3, 5, 8, 2, 7]
+  },
+  {
+    id: 36, type: 'v1',
+    count: [{ shape: 'circle', n: 10, col: '#0284c7' }, { shape: 'flower', n: 7, col: '#22c55e' }, { shape: 'apple', n: 4, col: '#dc2626' }],
+    nums: [1, 6, 9, 4, 8], order: 'desc',
+    fillEqs: [
+      { pre: '7 + ', post: ' = 10', ans: 3 },
+      { pre: '', post: ' + 3 = 7', ans: 4 },
+      { pre: '9 - ', post: ' = 6', ans: 3 },
+      { pre: '', post: ' - 1 = 8', ans: 9 }
+    ],
+    geom: {
+      fig: 'rocket_1',
+      title: 'Quan sát chiếc tên lửa bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tam giác', ans: 3 },
+        { label: 'Hình tròn', ans: 2 },
+        { label: 'Hình chữ nhật', ans: 1 }
+      ]
+    },
+    calc2: [
+      { expr: '2 + 5 + 2', ans: 9 },
+      { expr: '6 - 2 + 5', ans: 9 },
+      { expr: '10 - 5 - 3', ans: 2 },
+      { expr: '5 + 4 - 2', ans: 7 }
+    ],
+    cmp: [
+      { l: '4', r: '7', ans: '<' },
+      { l: '4 + 5', r: '9', ans: '=' },
+      { l: '7 - 3', r: '5', ans: '<' },
+      { l: '8 - 4', r: '2 + 2', ans: '=' }
+    ],
+    picEq: { op: '-', a: 10, b: 4, res: 6, shape: 'circle', col: '#a855f7' },
+    makeNums: [2, 4, 6, 8, 10]
+  },
+  {
+    id: 37, type: 'v1',
+    count: [{ shape: 'star', n: 6, col: '#facc15' }, { shape: 'square', n: 8, col: '#ef4444' }, { shape: 'diamond', n: 5, col: '#ec4899' }],
+    nums: [8, 3, 0, 9, 5], order: 'asc',
+    fillEqs: [
+      { pre: '4 + ', post: ' = 10', ans: 6 },
+      { pre: '', post: ' + 7 = 9', ans: 2 },
+      { pre: '8 - ', post: ' = 5', ans: 3 },
+      { pre: '', post: ' - 5 = 5', ans: 10 }
+    ],
+    geom: {
+      fig: 'blocks_2',
+      title: 'Quan sát các khối hình bên và điền số thích hợp:',
+      fields: [
+        { label: 'Khối lập phương', ans: 2 },
+        { label: 'Khối hộp chữ nhật', ans: 3 }
+      ]
+    },
+    calc2: [
+      { expr: '3 + 2 + 4', ans: 9 },
+      { expr: '10 - 7 + 4', ans: 7 },
+      { expr: '9 - 4 - 3', ans: 2 },
+      { expr: '6 + 3 - 5', ans: 4 }
+    ],
+    cmp: [
+      { l: '8', r: '6', ans: '>' },
+      { l: '7 + 2', r: '10', ans: '<' },
+      { l: '6 - 0', r: '6', ans: '=' },
+      { l: '9 - 3', r: '3 + 4', ans: '<' }
+    ],
+    picEq: { op: '+', a: 5, b: 5, res: 10, shape: 'star', col: '#facc15' },
+    makeNums: [1, 4, 5, 9, 3]
+  },
+  // 10 ĐỀ TOÁN MỚI BỔ SUNG (ĐỀ 38 - ĐỀ 47: ĐAN XEN CƠ BẢN & TƯ DUY ĐA DẠNG)
+  {
+    id: 38, type: 'v1',
+    count: [{ shape: 'apple', n: 5, col: '#ef4444' }, { shape: 'star', n: 8, col: '#facc15' }, { shape: 'circle', n: 10, col: '#38bdf8' }],
+    nums: [1, 7, 4, 10, 2], order: 'asc',
+    fillEqs: [
+      { pre: '3 + ', post: ' = 9', ans: 6 },
+      { pre: '', post: ' + 6 = 10', ans: 4 },
+      { pre: '9 - ', post: ' = 4', ans: 5 },
+      { pre: '', post: ' - 3 = 5', ans: 8 }
+    ],
+    geom: {
+      fig: 'boat_1',
+      title: 'Quan sát chiếc thuyền bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tam giác', ans: 2 },
+        { label: 'Hình tròn', ans: 3 },
+        { label: 'Hình chữ nhật', ans: 1 }
+      ]
+    },
+    calc2: [
+      { expr: '2 + 5 + 3', ans: 10 },
+      { expr: '8 - 4 + 5', ans: 9 },
+      { expr: '10 - 6 - 2', ans: 2 },
+      { expr: '7 + 2 - 6', ans: 3 }
+    ],
+    cmp: [
+      { l: '9', r: '4', ans: '>' },
+      { l: '3 + 6', r: '9', ans: '=' },
+      { l: '10 - 5', r: '4', ans: '>' },
+      { l: '4 + 3', r: '9 - 1', ans: '<' }
+    ],
+    picEq: { op: '+', a: 6, b: 2, res: 8, shape: 'apple', col: '#ef4444' },
+    makeNums: [2, 3, 5, 7, 10]
+  },
+  {
+    id: 39, type: 'v2',
+    bonds: [{ top: 10, left: 3, right: null, ans: 7 }, { top: 8, left: null, right: 5, ans: 3 }, { top: null, left: 4, right: 5, ans: 9 }],
+    tf: [{ text: 'Số liền sau của 6 là 7.', ans: 'Đ' }, { text: '5 + 4 = 10.', ans: 'S' }, { text: '10 - 6 = 4.', ans: 'Đ' }, { text: '8 bé hơn 3.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [1, 2, null, 4, null, 6], ans: [3, 5] }, { label: 'Đếm ngược:', arr: [10, null, 8, 7, null, 5], ans: [9, 6] }],
+    spatial: {
+      items: [{ name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Hình tròn', shape: 'circle', col: '#38bdf8' }, { name: 'Hình vuông', shape: 'square', col: '#22c55e' }],
+      qs: [
+        { q: 'Hình nào nằm ở giữa Ngôi sao và Hình vuông?', opts: ['Ngôi sao', 'Hình tròn', 'Hình vuông'], ans: 1 },
+        { q: 'Bên trái Hình tròn là hình nào?', opts: ['Ngôi sao', 'Hình tròn', 'Hình vuông'], ans: 0 }
+      ]
+    },
+    pattern: { seq: ['square', 'circle', 'square', 'circle', 'square'], opts: ['circle', 'triangle', 'square'], ans: 0 },
+    chains: [{ start: 2, steps: [{ op: '+ 5', ans: 7 }, { op: '- 3', ans: 4 }, { op: '+ 6', ans: 10 }] }, { start: 9, steps: [{ op: '- 4', ans: 5 }, { op: '+ 3', ans: 8 }, { op: '- 6', ans: 2 }] }],
+    targetPick: { target: 9, cards: [{ expr: '5 + 4', ok: true }, { expr: '10 - 1', ok: true }, { expr: '7 + 1', ok: false }, { expr: '6 + 3', ok: true }, { expr: '8 + 2', ok: false }, { expr: '9 - 0', ok: true }] },
+    wordProb: { text: 'Quang Đại có 6 viên bi xanh và 3 viên bi đỏ. Hỏi Quang Đại có tất cả bao nhiêu viên bi?', a: 6, op: '+', b: 3, res: 9 }
+  },
+  {
+    id: 40, type: 'v1',
+    count: [{ shape: 'flower', n: 9, col: '#ec4899' }, { shape: 'square', n: 7, col: '#22c55e' }, { shape: 'triangle', n: 4, col: '#f59e0b' }],
+    nums: [8, 0, 5, 9, 3], order: 'desc',
+    fillEqs: [
+      { pre: '6 + ', post: ' = 9', ans: 3 },
+      { pre: '', post: ' + 8 = 10', ans: 2 },
+      { pre: '10 - ', post: ' = 3', ans: 7 },
+      { pre: '', post: ' - 4 = 5', ans: 9 }
+    ],
+    geom: {
+      fig: 'train_1',
+      title: 'Quan sát đoàn tàu bên và điền số thích hợp:',
+      fields: [
+        { label: 'Hình tròn', ans: 3 },
+        { label: 'Hình tam giác', ans: 1 },
+        { label: 'Hình vuông', ans: 1 },
+        { label: 'Hình chữ nhật', ans: 2 }
+      ]
+    },
+    calc2: [
+      { expr: '4 + 4 + 2', ans: 10 },
+      { expr: '9 - 6 + 4', ans: 7 },
+      { expr: '8 - 3 - 3', ans: 2 },
+      { expr: '5 + 5 - 7', ans: 3 }
+    ],
+    cmp: [
+      { l: '6', r: '9', ans: '<' },
+      { l: '5 + 3', r: '8', ans: '=' },
+      { l: '9 - 4', r: '6', ans: '<' },
+      { l: '7 - 2', r: '2 + 3', ans: '=' }
+    ],
+    picEq: { op: '-', a: 10, b: 3, res: 7, shape: 'star', col: '#facc15' },
+    makeNums: [1, 4, 5, 6, 9]
+  },
+  {
+    id: 41, type: 'v2',
+    bonds: [{ top: 9, left: 7, right: null, ans: 2 }, { top: 7, left: null, right: 4, ans: 3 }, { top: null, left: 5, right: 5, ans: 10 }],
+    tf: [{ text: 'Số liền trước của 9 là 8.', ans: 'Đ' }, { text: '4 + 5 = 9.', ans: 'Đ' }, { text: '7 - 4 = 2.', ans: 'S' }, { text: '6 + 0 = 0.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [4, 5, null, 7, null, 9], ans: [6, 8] }, { label: 'Đếm ngược:', arr: [8, 7, null, 5, null, 3], ans: [6, 4] }],
+    spatial: {
+      items: [{ name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Tam giác', shape: 'triangle', col: '#f97316' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
+      qs: [
+        { q: 'Bên phải Tam giác là hình nào?', opts: ['Quả táo', 'Tam giác', 'Bông hoa'], ans: 2 },
+        { q: 'Hình ở ngoài cùng bên trái là hình nào?', opts: ['Quả táo', 'Tam giác', 'Bông hoa'], ans: 0 }
+      ]
+    },
+    pattern: { seq: ['triangle', 'star', 'triangle', 'star', 'triangle'], opts: ['triangle', 'star', 'circle'], ans: 1 },
+    chains: [{ start: 5, steps: [{ op: '+ 4', ans: 9 }, { op: '- 6', ans: 3 }, { op: '+ 5', ans: 8 }] }, { start: 10, steps: [{ op: '- 2', ans: 8 }, { op: '- 5', ans: 3 }, { op: '+ 4', ans: 7 }] }],
+    targetPick: { target: 7, cards: [{ expr: '3 + 4', ok: true }, { expr: '10 - 3', ok: true }, { expr: '5 + 3', ok: false }, { expr: '9 - 2', ok: true }, { expr: '6 + 2', ok: false }, { expr: '7 + 0', ok: true }] },
+    wordProb: { text: 'Trên sân có 10 chú chim sẻ, sau đó có 4 chú bay đi. Hỏi trên sân còn lại bao nhiêu chú chim sẻ?', a: 10, op: '-', b: 4, res: 6 }
+  },
+  {
+    id: 42, type: 'v1',
+    count: [{ shape: 'diamond', n: 6, col: '#a855f7' }, { shape: 'apple', n: 10, col: '#ef4444' }, { shape: 'star', n: 7, col: '#facc15' }],
+    nums: [5, 1, 9, 4, 8], order: 'asc',
+    fillEqs: [
+      { pre: '2 + ', post: ' = 10', ans: 8 },
+      { pre: '', post: ' + 4 = 9', ans: 5 },
+      { pre: '8 - ', post: ' = 2', ans: 6 },
+      { pre: '', post: ' - 5 = 5', ans: 10 }
     ],
     geom: {
       fig: 'car_1',
@@ -1673,46 +2119,46 @@ const MATH_EXAMS = [
       ]
     },
     calc2: [
-      { expr: '4 + 1 + 5', ans: 10 },
-      { expr: '7 - 3 + 5', ans: 9 },
-      { expr: '8 - 4 - 2', ans: 2 },
-      { expr: '5 + 3 - 6', ans: 2 }
+      { expr: '1 + 6 + 2', ans: 9 },
+      { expr: '10 - 7 + 5', ans: 8 },
+      { expr: '9 - 2 - 5', ans: 2 },
+      { expr: '6 + 3 - 4', ans: 5 }
     ],
     cmp: [
-      { l: '6', r: '10', ans: '<' },
-      { l: '7 + 3', r: '10', ans: '=' },
-      { l: '8 - 5', r: '2', ans: '>' },
-      { l: '3 + 4', r: '9 - 1', ans: '<' }
+      { l: '10', r: '7', ans: '>' },
+      { l: '2 + 7', r: '9', ans: '=' },
+      { l: '8 - 3', r: '4', ans: '>' },
+      { l: '3 + 5', r: '10 - 1', ans: '<' }
     ],
-    picEq: { op: '-', a: 8, b: 5, res: 3, shape: 'apple', col: '#ef4444' },
-    makeNums: [1, 4, 5, 6, 10]
+    picEq: { op: '+', a: 5, b: 3, res: 8, shape: 'circle', col: '#38bdf8' },
+    makeNums: [2, 4, 6, 8, 10]
   },
   {
-    id: 28, type: 'v2',
-    bonds: [{ top: 7, left: 5, right: null, ans: 2 }, { top: 10, left: null, right: 8, ans: 2 }, { top: null, left: 4, right: 6, ans: 10 }],
-    tf: [{ text: '9 - 0 = 9.', ans: 'Đ' }, { text: '2 + 5 = 8.', ans: 'S' }, { text: '10 lớn hơn 8.', ans: 'Đ' }, { text: '6 - 3 = 2.', ans: 'S' }],
-    seq: [{ label: 'Đếm xuôi:', arr: [3, 4, null, 6, null, 8], ans: [5, 7] }, { label: 'Đếm ngược:', arr: [7, null, 5, 4, null, 2], ans: [6, 3] }],
+    id: 43, type: 'v2',
+    bonds: [{ top: 8, left: 1, right: null, ans: 7 }, { top: 10, left: null, right: 6, ans: 4 }, { top: null, left: 6, right: 3, ans: 9 }],
+    tf: [{ text: '10 - 10 = 0.', ans: 'Đ' }, { text: '3 + 6 = 8.', ans: 'S' }, { text: '9 lớn hơn 5.', ans: 'Đ' }, { text: '8 - 2 = 5.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [2, null, 4, 5, null, 7], ans: [3, 6] }, { label: 'Đếm ngược:', arr: [9, 8, null, 6, null, 4], ans: [7, 5] }],
     spatial: {
-      items: [{ name: 'Bông hoa', shape: 'flower', col: '#ec4899' }, { name: 'Hình tròn', shape: 'circle', col: '#38bdf8' }, { name: 'Tam giác', shape: 'triangle', col: '#22c55e' }],
+      items: [{ name: 'Hình tròn', shape: 'circle', col: '#14b8a6' }, { name: 'Hình thoi', shape: 'diamond', col: '#a855f7' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }],
       qs: [
-        { q: 'Bên trái Hình tròn là hình nào?', opts: ['Bông hoa', 'Hình tròn', 'Tam giác'], ans: 0 },
-        { q: 'Hình ở ngoài cùng bên phải là hình nào?', opts: ['Bông hoa', 'Hình tròn', 'Tam giác'], ans: 2 }
+        { q: 'Hình nào nằm ở giữa Hình tròn và Ngôi sao?', opts: ['Hình tròn', 'Hình thoi', 'Ngôi sao'], ans: 1 },
+        { q: 'Bên phải Hình thoi là hình nào?', opts: ['Hình tròn', 'Hình thoi', 'Ngôi sao'], ans: 2 }
       ]
     },
-    pattern: { seq: ['triangle', 'circle', 'triangle', 'circle', 'triangle'], opts: ['triangle', 'square', 'circle'], ans: 2 },
-    chains: [{ start: 6, steps: [{ op: '- 3', ans: 3 }, { op: '+ 5', ans: 8 }, { op: '+ 2', ans: 10 }] }, { start: 7, steps: [{ op: '+ 2', ans: 9 }, { op: '- 6', ans: 3 }, { op: '+ 4', ans: 7 }] }],
-    targetPick: { target: 7, cards: [{ expr: '5 + 2', ok: true }, { expr: '10 - 3', ok: true }, { expr: '4 + 4', ok: false }, { expr: '9 - 2', ok: true }, { expr: '8 - 2', ok: false }, { expr: '6 + 1', ok: true }] },
-    wordProb: { text: 'Trên sân có 9 con gà đang ăn thóc, sau đó 5 con gà chạy vào chuồng. Hỏi trên sân còn lại bao nhiêu con gà?', a: 9, op: '-', b: 5, res: 4 }
+    pattern: { seq: ['circle', 'circle', 'triangle', 'circle', 'circle'], opts: ['circle', 'square', 'triangle'], ans: 2 },
+    chains: [{ start: 3, steps: [{ op: '+ 6', ans: 9 }, { op: '- 5', ans: 4 }, { op: '+ 6', ans: 10 }] }, { start: 8, steps: [{ op: '- 3', ans: 5 }, { op: '+ 2', ans: 7 }, { op: '- 4', ans: 3 }] }],
+    targetPick: { target: 8, cards: [{ expr: '6 + 2', ok: true }, { expr: '10 - 2', ok: true }, { expr: '4 + 3', ok: false }, { expr: '9 - 1', ok: true }, { expr: '5 + 4', ok: false }, { expr: '4 + 4', ok: true }] },
+    wordProb: { text: 'Mẹ mua 5 quả táo đỏ và 4 quả táo xanh. Hỏi mẹ mua tất cả bao nhiêu quả táo?', a: 5, op: '+', b: 4, res: 9 }
   },
   {
-    id: 29, type: 'v1',
-    count: [{ shape: 'star', n: 10, col: '#facc15' }, { shape: 'flower', n: 6, col: '#ec4899' }, { shape: 'diamond', n: 8, col: '#0d9488' }],
-    nums: [9, 1, 6, 3, 10], order: 'asc',
+    id: 44, type: 'v1',
+    count: [{ shape: 'circle', n: 8, col: '#0284c7' }, { shape: 'triangle', n: 9, col: '#16a34a' }, { shape: 'square', n: 5, col: '#ea580c' }],
+    nums: [10, 3, 7, 2, 6], order: 'desc',
     fillEqs: [
-      { pre: '5 + ', post: ' = 9', ans: 4 },
-      { pre: '', post: ' + 9 = 10', ans: 1 },
-      { pre: '8 - ', post: ' = 2', ans: 6 },
-      { pre: '', post: ' - 3 = 7', ans: 10 }
+      { pre: '7 + ', post: ' = 9', ans: 2 },
+      { pre: '', post: ' + 7 = 10', ans: 3 },
+      { pre: '9 - ', post: ' = 3', ans: 6 },
+      { pre: '', post: ' - 3 = 4', ans: 7 }
     ],
     geom: {
       fig: 'blocks_1',
@@ -1723,36 +2169,86 @@ const MATH_EXAMS = [
       ]
     },
     calc2: [
-      { expr: '2 + 2 + 5', ans: 9 },
-      { expr: '10 - 4 + 3', ans: 9 },
-      { expr: '9 - 5 - 3', ans: 1 },
-      { expr: '7 + 3 - 4', ans: 6 }
+      { expr: '3 + 2 + 5', ans: 10 },
+      { expr: '7 - 4 + 6', ans: 9 },
+      { expr: '10 - 4 - 5', ans: 1 },
+      { expr: '8 + 2 - 6', ans: 4 }
     ],
     cmp: [
-      { l: '8', r: '8', ans: '=' },
-      { l: '5 + 3', r: '9', ans: '<' },
-      { l: '10 - 7', r: '3', ans: '=' },
-      { l: '4 + 5', r: '10 - 2', ans: '>' }
+      { l: '4', r: '8', ans: '<' },
+      { l: '6 + 4', r: '10', ans: '=' },
+      { l: '7 - 2', r: '4', ans: '>' },
+      { l: '5 + 2', r: '9 - 2', ans: '=' }
     ],
-    picEq: { op: '+', a: 4, b: 6, res: 10, shape: 'square', col: '#22c55e' },
-    makeNums: [2, 5, 7, 3, 10]
+    picEq: { op: '-', a: 9, b: 6, res: 3, shape: 'apple', col: '#ef4444' },
+    makeNums: [1, 3, 4, 7, 8]
   },
   {
-    id: 30, type: 'v2',
-    bonds: [{ top: 9, left: 3, right: null, ans: 6 }, { top: 8, left: null, right: 5, ans: 3 }, { top: null, left: 2, right: 8, ans: 10 }],
-    tf: [{ text: 'Số liền trước của 8 là 7.', ans: 'Đ' }, { text: '4 + 5 = 9.', ans: 'Đ' }, { text: '10 - 8 = 3.', ans: 'S' }, { text: '3 + 0 = 0.', ans: 'S' }],
-    seq: [{ label: 'Đếm xuôi:', arr: [5, null, 7, 8, null, 10], ans: [6, 9] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
+    id: 45, type: 'v2',
+    bonds: [{ top: 10, left: 8, right: null, ans: 2 }, { top: 9, left: null, right: 3, ans: 6 }, { top: null, left: 3, right: 5, ans: 8 }],
+    tf: [{ text: 'Số lớn nhất trong các số 2, 9, 5 là 9.', ans: 'Đ' }, { text: '7 + 3 = 9.', ans: 'S' }, { text: '10 - 5 = 5.', ans: 'Đ' }, { text: '4 + 4 = 7.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [0, 1, null, 3, null, 5], ans: [2, 4] }, { label: 'Đếm ngược:', arr: [7, null, 5, 4, null, 2], ans: [6, 3] }],
     spatial: {
-      items: [{ name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Bông hoa', shape: 'flower', col: '#ec4899' }],
+      items: [{ name: 'Hình vuông', shape: 'square', col: '#38bdf8' }, { name: 'Quả táo', shape: 'apple', col: '#ef4444' }, { name: 'Hình tròn', shape: 'circle', col: '#22c55e' }],
       qs: [
-        { q: 'Quả táo nằm ở giữa hai hình nào?', opts: ['Hình vuông và Bông hoa', 'Chỉ Hình vuông', 'Chỉ Bông hoa'], ans: 0 },
-        { q: 'Bên phải Quả táo là hình nào?', opts: ['Hình vuông', 'Quả táo', 'Bông hoa'], ans: 2 }
+        { q: 'Bên trái Quả táo là hình nào?', opts: ['Hình vuông', 'Quả táo', 'Hình tròn'], ans: 0 },
+        { q: 'Hình ở ngoài cùng bên phải là hình nào?', opts: ['Hình vuông', 'Quả táo', 'Hình tròn'], ans: 2 }
       ]
     },
-    pattern: { seq: ['diamond', 'square', 'diamond', 'square', 'diamond'], opts: ['square', 'diamond', 'circle'], ans: 0 },
-    chains: [{ start: 4, steps: [{ op: '+ 5', ans: 9 }, { op: '- 4', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 10, steps: [{ op: '- 7', ans: 3 }, { op: '+ 6', ans: 9 }, { op: '- 3', ans: 6 }] }],
-    targetPick: { target: 10, cards: [{ expr: '5 + 5', ok: true }, { expr: '8 + 2', ok: true }, { expr: '6 + 3', ok: false }, { expr: '9 + 1', ok: true }, { expr: '7 + 2', ok: false }, { expr: '4 + 6', ok: true }] },
-    wordProb: { text: 'Bé hái được 7 bông hoa cúc và 3 bông hoa hồng. Hỏi bé hái được tất cả bao nhiêu bông hoa?', a: 7, op: '+', b: 3, res: 10 }
+    pattern: { seq: ['apple', 'square', 'apple', 'square', 'apple'], opts: ['square', 'apple', 'star'], ans: 0 },
+    chains: [{ start: 4, steps: [{ op: '+ 5', ans: 9 }, { op: '- 7', ans: 2 }, { op: '+ 8', ans: 10 }] }, { start: 7, steps: [{ op: '- 2', ans: 5 }, { op: '+ 4', ans: 9 }, { op: '- 5', ans: 4 }] }],
+    targetPick: { target: 6, cards: [{ expr: '4 + 2', ok: true }, { expr: '9 - 3', ok: true }, { expr: '8 - 1', ok: false }, { expr: '10 - 4', ok: true }, { expr: '3 + 2', ok: false }, { expr: '5 + 1', ok: true }] },
+    wordProb: { text: 'Lớp 1A có 8 bạn đang chơi nhảy dây, sau đó 3 bạn vào lớp. Hỏi ngoài sân còn lại bao nhiêu bạn đang chơi?', a: 8, op: '-', b: 3, res: 5 }
+  },
+  {
+    id: 46, type: 'v1',
+    count: [{ shape: 'star', n: 10, col: '#facc15' }, { shape: 'flower', n: 5, col: '#ec4899' }, { shape: 'diamond', n: 9, col: '#0d9488' }],
+    nums: [7, 0, 4, 10, 6], order: 'asc',
+    fillEqs: [
+      { pre: '4 + ', post: ' = 10', ans: 6 },
+      { pre: '', post: ' + 3 = 9', ans: 6 },
+      { pre: '10 - ', post: ' = 8', ans: 2 },
+      { pre: '', post: ' - 6 = 3', ans: 9 }
+    ],
+    geom: {
+      fig: 'blocks_2',
+      title: 'Quan sát các khối hình bên và điền số thích hợp:',
+      fields: [
+        { label: 'Khối lập phương', ans: 2 },
+        { label: 'Khối hộp chữ nhật', ans: 3 }
+      ]
+    },
+    calc2: [
+      { expr: '2 + 3 + 4', ans: 9 },
+      { expr: '9 - 5 + 6', ans: 10 },
+      { expr: '8 - 2 - 5', ans: 1 },
+      { expr: '4 + 5 - 3', ans: 6 }
+    ],
+    cmp: [
+      { l: '8', r: '5', ans: '>' },
+      { l: '4 + 5', r: '10', ans: '<' },
+      { l: '10 - 6', r: '4', ans: '=' },
+      { l: '6 + 2', r: '9 - 2', ans: '>' }
+    ],
+    picEq: { op: '+', a: 7, b: 3, res: 10, shape: 'square', col: '#22c55e' },
+    makeNums: [2, 3, 5, 8, 10]
+  },
+  {
+    id: 47, type: 'v2',
+    bonds: [{ top: 9, left: 5, right: null, ans: 4 }, { top: 10, left: null, right: 1, ans: 9 }, { top: null, left: 7, right: 3, ans: 10 }],
+    tf: [{ text: 'Số liền sau của 8 là 9.', ans: 'Đ' }, { text: '6 + 4 = 10.', ans: 'Đ' }, { text: '9 - 6 = 4.', ans: 'S' }, { text: '10 bé hơn 7.', ans: 'S' }],
+    seq: [{ label: 'Đếm xuôi:', arr: [5, 6, null, 8, null, 10], ans: [7, 9] }, { label: 'Đếm ngược:', arr: [10, 9, null, 7, null, 5], ans: [8, 6] }],
+    spatial: {
+      items: [{ name: 'Bông hoa', shape: 'flower', col: '#ec4899' }, { name: 'Ngôi sao', shape: 'star', col: '#facc15' }, { name: 'Tam giác', shape: 'triangle', col: '#22c55e' }],
+      qs: [
+        { q: 'Ngôi sao nằm ở vị trí nào?', opts: ['Ở giữa Bông hoa và Tam giác', 'Bên trái Bông hoa', 'Bên phải Tam giác'], ans: 0 },
+        { q: 'Bên phải Ngôi sao là hình nào?', opts: ['Bông hoa', 'Ngôi sao', 'Tam giác'], ans: 2 }
+      ]
+    },
+    pattern: { seq: ['diamond', 'circle', 'diamond', 'circle', 'diamond'], opts: ['diamond', 'circle', 'square'], ans: 1 },
+    chains: [{ start: 1, steps: [{ op: '+ 7', ans: 8 }, { op: '- 3', ans: 5 }, { op: '+ 5', ans: 10 }] }, { start: 10, steps: [{ op: '- 4', ans: 6 }, { op: '+ 3', ans: 9 }, { op: '- 7', ans: 2 }] }],
+    targetPick: { target: 10, cards: [{ expr: '7 + 3', ok: true }, { expr: '6 + 4', ok: true }, { expr: '5 + 4', ok: false }, { expr: '9 + 1', ok: true }, { expr: '8 + 1', ok: false }, { expr: '5 + 5', ok: true }] },
+    wordProb: { text: 'Quang Đại được thưởng 6 ngôi sao vào buổi sáng và 4 ngôi sao vào buổi chiều. Hỏi cả ngày Quang Đại nhận được bao nhiêu ngôi sao?', a: 6, op: '+', b: 4, res: 10 }
   }
 ];
 
@@ -2903,6 +3399,350 @@ const VIET_EXAMS = [
     spellPick: [{ opts: ['bánh chưng', 'bánh trưng'], ans: 0 }, { opts: ['mùa xuân', 'mùa suân'], ans: 0 }, { opts: ['rộn ràng', 'dộn dàng'], ans: 0 }],
     punct: [{ text: 'Con chúc ông bà năm mới mạnh khỏe ạ', ans: '.' }, { text: 'Ngày Tết con thích ăn món bánh nào nhất', ans: '?' }],
     scramble: { words: ['bé', 'chúc', 'Tết', 'ông', 'bà', 'lễ phép'], ans: ['bé lễ phép chúc tết ông bà', 'bé chúc tết ông bà lễ phép'] }
+  },
+  // 7 ĐỀ TIẾNG VIỆT CẬP NHẬT TỪ BỘ ĐỀ BẢN IN WORD (ĐỀ 31 - ĐỀ 37)
+  {
+    id: 31, type: 'v1',
+    vowels: ['an', 'ân', 'om', 'ôm', 'ai', 'ay', 'ao', 'âu', 'iên', 'ương'],
+    words: ['bạn thân', 'sơn ca', 'chùm vải', 'ngôi sao', 'vườn cây', 'buổi sáng'],
+    passageTitle: 'Khu vườn nhà bà (Bản in 1)',
+    passage: 'Nhà bà ngoại có một khu vườn nhỏ rất đẹp. Trong vườn, bà trồng cây cam, cây bưởi và giàn mướp xanh mướt. Sáng sớm, đàn chim sâu ríu rít chuyền cành bắt sâu. Cuối tuần, bé Lan thường theo mẹ về thăm bà và giúp bà tưới cây.',
+    q1: { q: 'Nhà bà ngoại trồng những cây gì?', opts: ['Cây cam, cây bưởi và giàn mướp', 'Cây na, cây nhãn và cây khế', 'Cây dừa, cây chuối và cây ổi'], ans: 0 },
+    q2: { q: 'Cuối tuần, bé Lan giúp bà làm việc gì?', opts: ['Quét sân', 'Tưới cây', 'Hái cam'], ans: 1 },
+    findVowel: { v: 'ươn', ans: ['vườn'] },
+    rule: {
+      prompt: 'Chọn ng hoặc ngh điền vào chỗ chấm:',
+      choices: ['ng', 'ngh'],
+      items: [
+        { pre: '', post: 'ôi nhà', ans: 'ng' },
+        { pre: 'củ ', post: 'ệ', ans: 'ngh' },
+        { pre: '', post: 'ỉ hè', ans: 'ngh' },
+        { pre: 'con ', post: 'ựa', ans: 'ng' }
+      ]
+    },
+    picVowels: {
+      choices: ['ao', 'ây', 'on'],
+      items: [
+        { icon: 'tao', pre: 'quả t', post: '', ans: 'ao' },
+        { icon: 'sao', pre: 'ngôi s', post: '', ans: 'ao' },
+        { icon: 'may', pre: 'đám m', post: '', ans: 'ây' },
+        { icon: 'non', pre: 'cái n', post: '', ans: 'on' }
+      ]
+    },
+    dictVowels: ['an', 'ân', 'om', 'ai', 'ao', 'âu', 'iên', 'uôn', 'ươn', 'anh'],
+    dictWords: ['bạn thân', 'cái bàn', 'quả cam', 'con mèo', 'ngôi sao', 'bông hoa', 'đèn pin', 'quyển vở', 'dòng sông', 'trường học'],
+    match: [
+      { icon: 'ca', word: 'con cá' },
+      { icon: 'hoa', word: 'bông hoa' },
+      { icon: 'nen', word: 'ngọn nến' },
+      { icon: 'sach', word: 'quyển sách' }
+    ],
+    copyText: 'Buổi sáng, mặt trời lên cao. Đàn chim hót vang trên cành cây xanh. Bé vui vẻ đi đến trường.',
+    fill: {
+      bank: ['thơm tho', 'ngăn nắp', 'vui vẻ'],
+      sents: [
+        { pre: 'Bạn Mai xếp sách vở rất ', post: '.', ans: 'ngăn nắp' },
+        { pre: 'Quần áo mới giặt xong thật ', post: '.', ans: 'thơm tho' }
+      ]
+    },
+    scrambles: [
+      { words: ['đọc', 'bé', 'sách', 'đang'], ans: ['bé đang đọc sách'] },
+      { words: ['đi', 'mẹ', 'chợ', 'sớm', 'sáng'], ans: ['sáng sớm mẹ đi chợ', 'mẹ đi chợ sáng sớm'] }
+    ]
+  },
+  {
+    id: 32, type: 'v1',
+    vowels: ['on', 'ôn', 'ơn', 'em', 'êm', 'oi', 'ôi', 'ơi', 'iêm', 'uông'],
+    words: ['lớn khôn', 'thềm nhà', 'đồ chơi', 'con trâu', 'chim yến', 'chuông gió'],
+    passageTitle: 'Chú cún con (Bản in 2)',
+    passage: 'Nhà Nam có nuôi một chú cún con lông vàng mượt. Đôi mắt chú tròn xoe và đen láy. Hằng ngày, khi Nam đi học về, chú cún lại chạy ra tận cổng vẫy đuôi mừng rỡ. Nam rất yêu quý chú cún con.',
+    q1: { q: 'Bộ lông của chú cún con có màu gì?', opts: ['Màu trắng', 'Màu đen', 'Màu vàng mượt'], ans: 2 },
+    q2: { q: 'Khi Nam đi học về, chú cún làm gì?', opts: ['Nằm ngủ trong nhà', 'Chạy ra tận cổng vẫy đuôi mừng rỡ', 'Chạy ra vườn đuổi bướm'], ans: 1 },
+    findVowel: { v: 'uôi', ans: ['nuôi', 'đuôi'] },
+    rule: {
+      prompt: 'Chọn g hoặc gh điền vào chỗ chấm:',
+      choices: ['g', 'gh'],
+      items: [
+        { pre: '', post: 'ế đá', ans: 'gh' },
+        { pre: 'con ', post: 'à', ans: 'g' },
+        { pre: '', post: 'i chép', ans: 'gh' },
+        { pre: 'đồ ', post: 'ỗ', ans: 'g' }
+      ]
+    },
+    picVowels: {
+      choices: ['am', 'en', 'ên', 'oa'],
+      items: [
+        { icon: 'cam', pre: 'quả c', post: '', ans: 'am' },
+        { icon: 'den', pre: 'đ', post: ' pin', ans: 'en' },
+        { icon: 'nen', pre: 'ngọn n', post: '', ans: 'ên' },
+        { icon: 'hoa', pre: 'bông h', post: '', ans: 'oa' }
+      ]
+    },
+    dictVowels: ['on', 'ơn', 'em', 'êm', 'oi', 'ơi', 'ui', 'eo', 'iêm', 'ương'],
+    dictWords: ['nón lá', 'mâm cơm', 'đám mây', 'cái kẹo', 'con trâu', 'gửi thư', 'bờ biển', 'chuồn chuồn', 'con đường', 'bánh chưng'],
+    match: [
+      { icon: 'nha', word: 'ngôi nhà' },
+      { icon: 'bong', word: 'quả bóng' },
+      { icon: 'o', word: 'cái ô' },
+      { icon: 'thuyen', word: 'con thuyền' }
+    ],
+    copyText: 'Đêm trung thu, trăng tròn và sáng tỏ. Các bạn nhỏ rước đèn ông sao rất vui.',
+    fill: {
+      bank: ['chăm chỉ', 'xanh biếc', 'ngọt lịm'],
+      sents: [
+        { pre: 'Bầu trời mùa thu cao và ', post: '.', ans: 'xanh biếc' },
+        { pre: 'Bạn Hà học bài rất ', post: '.', ans: 'chăm chỉ' }
+      ]
+    },
+    scrambles: [
+      { words: ['tưới', 'bà', 'giúp', 'rau', 'bé'], ans: ['bé giúp bà tưới rau'] },
+      { words: ['hót', 'chim', 'trên', 'cành', 'líu lo'], ans: ['chim hót líu lo trên cành'] }
+    ]
+  },
+  {
+    id: 33, type: 'v1',
+    vowels: ['en', 'ên', 'in', 'un', 'am', 'ăm', 'âm', 'ac', 'ăc', 'âc'],
+    words: ['đèn pin', 'cún con', 'củ sâm', 'bậc thang', 'quả gấc', 'con hươu'],
+    passageTitle: 'Đi học sớm (Bản in 3)',
+    passage: 'Sáng nay, bầu trời trong xanh và mát mẻ. Bé An dậy sớm, tự đánh răng, rửa mặt rồi ăn sáng. Mẹ đưa An đến trường trên chiếc xe đạp nhỏ. Đến cổng trường, An chào mẹ rồi vui vẻ chạy vào lớp.',
+    q1: { q: 'Ai đưa bé An đến trường?', opts: ['Bố', 'Mẹ', 'Ông nội'], ans: 1 },
+    q2: { q: 'Đến cổng trường, bé An đã làm gì?', opts: ['Chào mẹ rồi vui vẻ chạy vào lớp', 'Đứng chơi ở cổng', 'Khóc nhè đòi về'], ans: 0 },
+    findVowel: { v: 'ương', ans: ['trường'] },
+    rule: {
+      prompt: 'Chọn c hoặc k điền vào chỗ chấm:',
+      choices: ['c', 'k'],
+      items: [
+        { pre: '', post: 'ái kéo', ans: 'c' },
+        { pre: '', post: 'on kiến', ans: 'c' },
+        { pre: '', post: 'ẻ ô', ans: 'k' },
+        { pre: 'quả ', post: 'am', ans: 'c' }
+      ]
+    },
+    picVowels: {
+      choices: ['eo', 'ây', 'uyên', 'ong'],
+      items: [
+        { icon: 'keo', pre: 'cái k', post: '', ans: 'eo' },
+        { icon: 'cay', pre: 'cái c', post: '', ans: 'ây' },
+        { icon: 'thuyen', pre: 'con th', post: '', ans: 'uyên' },
+        { icon: 'bong', pre: 'quả b', post: '', ans: 'ong' }
+      ]
+    },
+    dictVowels: ['en', 'in', 'un', 'am', 'ăm', 'ac', 'at', 'ot', 'inh', 'ươm'],
+    dictWords: ['đèn lồng', 'quả mận', 'hạt thóc', 'con vịt', 'cánh buồm', 'dòng suối', 'mặt trời', 'quyển sách', 'máy bay', 'cái trống'],
+    match: [
+      { icon: 'troi', word: 'mặt trời' },
+      { icon: 'may', word: 'đám mây' },
+      { icon: 'nui', word: 'ngọn núi' },
+      { icon: 'la', word: 'chiếc lá' }
+    ],
+    copyText: 'Quê em có dòng sông êm đềm chảy quanh. Hai bên bờ sông là những bãi ngô xanh tốt.',
+    fill: {
+      bank: ['rộn rã', 'ngoan ngoãn', 'tươi thắm'],
+      sents: [
+        { pre: 'Vườn hoa mùa xuân nở ', post: '.', ans: 'tươi thắm' },
+        { pre: 'Bé Minh là cậu bé rất ', post: '.', ans: 'ngoan ngoãn' }
+      ]
+    },
+    scrambles: [
+      { words: ['em', 'yêu', 'rất', 'lớp', 'trường'], ans: ['em rất yêu trường lớp'] },
+      { words: ['nở', 'hoa', 'vườn', 'trong', 'đỏ thắm'], ans: ['hoa trong vườn nở đỏ thắm', 'trong vườn hoa nở đỏ thắm'] }
+    ]
+  },
+  {
+    id: 34, type: 'v1',
+    vowels: ['oc', 'ôc', 'uc', 'ưc', 'at', 'ăt', 'ât', 'ot', 'ôt', 'ơt'],
+    words: ['học tập', 'con sóc', 'bức tranh', 'mặt trời', 'quả ớt', 'cơn mưa'],
+    passageTitle: 'Mùa xuân đến (Bản in 4)',
+    passage: 'Mùa xuân đã về trên khắp xóm làng. Mưa phùn bay lất phất làm cây cối đâm chồi nảy lộc. Hoa đào nở hồng thắm, hoa mai nở vàng tươi. Đàn én bay lượn trên bầu trời cao rộng.',
+    q1: { q: 'Vào mùa xuân, hoa đào nở màu gì?', opts: ['Màu vàng tươi', 'Màu hồng thắm', 'Màu trắng muốt'], ans: 1 },
+    q2: { q: 'Loài chim nào bay lượn trên bầu trời mùa xuân?', opts: ['Đàn én', 'Đàn cò', 'Đàn vẹt'], ans: 0 },
+    findVowel: { v: 'ươi', ans: ['tươi'] },
+    rule: {
+      prompt: 'Chọn ng hoặc ngh điền vào chỗ chấm:',
+      choices: ['ng', 'ngh'],
+      items: [
+        { pre: 'lắng ', post: 'e', ans: 'ngh' },
+        { pre: '', post: 'ọn núi', ans: 'ng' },
+        { pre: 'suy ', post: 'ĩ', ans: 'ngh' },
+        { pre: '', post: 'ày mới', ans: 'ng' }
+      ]
+    },
+    picVowels: {
+      choices: ['ơi', 'ui', 'ôc', 'oa'],
+      items: [
+        { icon: 'troi', pre: 'mặt tr', post: '', ans: 'ơi' },
+        { icon: 'nui', pre: 'ngọn n', post: '', ans: 'ui' },
+        { icon: 'coc', pre: 'cái c', post: '', ans: 'ôc' },
+        { icon: 'hoa', pre: 'bông h', post: '', ans: 'oa' }
+      ]
+    },
+    dictVowels: ['oc', 'ôc', 'uc', 'ưc', 'at', 'ât', 'ot', 'ôt', 'ang', 'ông'],
+    dictWords: ['con sóc', 'gốc cây', 'lọ mực', 'bãi cát', 'quả ớt', 'đồng hồ', 'bóng mát', 'cánh đồng', 'bến cảng', 'hòn đảo'],
+    match: [
+      { icon: 'ban', word: 'cái bàn' },
+      { icon: 'cam', word: 'quả cam' },
+      { icon: 'dongho', word: 'đồng hồ' },
+      { icon: 'sao', word: 'ngôi sao' }
+    ],
+    copyText: 'Bà em tóc đã bạc trắng. Hằng tối, bà thường kể cho em nghe nhiều chuyện cổ tích hay.',
+    fill: {
+      bank: ['mát rượi', 'lễ phép', 'sạch sẽ'],
+      sents: [
+        { pre: 'Gió biển thổi vào thật ', post: '.', ans: 'mát rượi' },
+        { pre: 'Gặp người lớn, bé luôn chào hỏi ', post: '.', ans: 'lễ phép' }
+      ]
+    },
+    scrambles: [
+      { words: ['nấu', 'mẹ', 'cơm', 'trong', 'bếp'], ans: ['mẹ nấu cơm trong bếp'] },
+      { words: ['trên', 'mây', 'bay', 'trời', 'trắng'], ans: ['mây trắng bay trên trời'] }
+    ]
+  },
+  {
+    id: 35, type: 'v1',
+    vowels: ['et', 'êt', 'it', 'ut', 'ưt', 'ap', 'ăp', 'âp', 'op', 'ôp', 'ơp'],
+    words: ['bánh tét', 'con vịt', 'bút chì', 'xe đạp', 'lớp học', 'hộp sữa'],
+    passageTitle: 'Giờ ra chơi (Bản in 5)',
+    passage: 'Tiếng trống báo hiệu giờ ra chơi vang lên. Sân trường bỗng trở nên rộn rã tiếng cười nói. Dưới tán bàng xanh mát, các bạn gái chơi nhảy dây, các bạn trai chơi đá cầu. Ai cũng hào hứng và vui vẻ.',
+    q1: { q: 'Âm thanh nào báo hiệu giờ ra chơi?', opts: ['Tiếng còi', 'Tiếng trống', 'Tiếng chuông'], ans: 1 },
+    q2: { q: 'Các bạn trai chơi trò chơi gì trong giờ ra chơi?', opts: ['Nhảy dây', 'Bịt mắt bắt dê', 'Đá cầu'], ans: 2 },
+    findVowel: { v: 'anh', ans: ['xanh'] },
+    rule: {
+      prompt: 'Chọn g hoặc gh điền vào chỗ chấm:',
+      choices: ['g', 'gh'],
+      items: [
+        { pre: '', post: 'é thăm', ans: 'gh' },
+        { pre: '', post: 'à mái', ans: 'g' },
+        { pre: 'cua ', post: 'ẹ', ans: 'gh' },
+        { pre: 'nhà ', post: 'a', ans: 'g' }
+      ]
+    },
+    picVowels: {
+      choices: ['ach', 'ô', 'ao', 'on'],
+      items: [
+        { icon: 'sach', pre: 'quyển s', post: '', ans: 'ach' },
+        { icon: 'dongho', pre: 'đồng h', post: '', ans: 'ô' },
+        { icon: 'tao', pre: 'quả t', post: '', ans: 'ao' },
+        { icon: 'non', pre: 'cái n', post: '', ans: 'on' }
+      ]
+    },
+    dictVowels: ['et', 'êt', 'it', 'ut', 'ap', 'ăp', 'op', 'ôp', 'ơp', 'ênh'],
+    dictWords: ['tết đến', 'con vịt', 'bút mực', 'tháp rùa', 'cặp sách', 'hộp bút', 'lớp học', 'kênh rạch', 'con ếch', 'quyển lịch'],
+    match: [
+      { icon: 'keo', word: 'cái kẹo' },
+      { icon: 'cay', word: 'cái cây' },
+      { icon: 'den', word: 'đèn pin' },
+      { icon: 'thuyen', word: 'con thuyền' }
+    ],
+    copyText: 'Sân trường em có nhiều cây phượng vĩ. Mùa hè đến, hoa phượng nở đỏ rực cả góc sân.',
+    fill: {
+      bank: ['rực rỡ', 'nhanh nhẹn', 'êm dịu'],
+      sents: [
+        { pre: 'Tiếng đàn vang lên thật ', post: '.', ans: 'êm dịu' },
+        { pre: 'Chú sóc chuyền cành rất ', post: '.', ans: 'nhanh nhẹn' }
+      ]
+    },
+    scrambles: [
+      { words: ['học', 'chúng', 'bài', 'em', 'chăm chỉ'], ans: ['chúng em học bài chăm chỉ'] },
+      { words: ['bơi', 'cá', 'dưới', 'đàn', 'ao'], ans: ['đàn cá bơi dưới ao'] }
+    ]
+  },
+  {
+    id: 36, type: 'v1',
+    vowels: ['ep', 'êp', 'ip', 'up', 'anh', 'ênh', 'inh', 'ach', 'êch', 'ich'],
+    words: ['đôi dép', 'bếp lửa', 'búp sen', 'bánh chưng', 'quyển sách', 'con ếch'],
+    passageTitle: 'Bạn gà trống (Bản in 6)',
+    passage: 'Nhà ông nội có một chú gà trống rất oai vệ. Bộ lông chú sặc sỡ nhiều màu, cái mào đỏ chót như bông hoa. Sáng nào cũng vậy, chú cất tiếng gáy ò ó o đánh thức mọi người thức dậy.',
+    q1: { q: 'Cái mào của chú gà trống được so sánh với gì?', opts: ['Bông hoa', 'Chiếc lá', 'Ngọn lửa'], ans: 0 },
+    q2: { q: 'Sáng sớm, chú gà trống làm gì?', opts: ['Đi kiếm giun', 'Gáy ò ó o đánh thức mọi người', 'Đậu trên bờ rào ngủ'], ans: 1 },
+    findVowel: { v: 'ang', ans: ['sáng'] },
+    rule: {
+      prompt: 'Chọn c hoặc k điền vào chỗ chấm:',
+      choices: ['c', 'k'],
+      items: [
+        { pre: '', post: 'ì đà', ans: 'k' },
+        { pre: '', post: 'on cò', ans: 'c' },
+        { pre: '', post: 'ính mắt', ans: 'k' },
+        { pre: '', post: 'ây cau', ans: 'c' }
+      ]
+    },
+    picVowels: {
+      choices: ['a', 'oa', 'ây', 'ao'],
+      items: [
+        { icon: 'nha', pre: 'ngôi nh', post: '', ans: 'a' },
+        { icon: 'hoa', pre: 'bông h', post: '', ans: 'oa' },
+        { icon: 'may', pre: 'đám m', post: '', ans: 'ây' },
+        { icon: 'sao', pre: 'ngôi s', post: '', ans: 'ao' }
+      ]
+    },
+    dictVowels: ['ep', 'êp', 'ip', 'up', 'anh', 'inh', 'ach', 'êch', 'ich', 'iêc'],
+    dictWords: ['đôi dép', 'gạo nếp', 'búp bê', 'bầu trời xanh', 'bình hoa', 'viên gạch', 'con ếch', 'tờ lịch', 'chiếc lá', 'bữa tiệc'],
+    match: [
+      { icon: 'coc', word: 'cái cốc' },
+      { icon: 'nen', word: 'ngọn nến' },
+      { icon: 'ca', word: 'con cá' },
+      { icon: 'tao', word: 'quả táo' }
+    ],
+    copyText: 'Bố em làm nghề thợ mộc. Bố đóng rất nhiều bàn ghế đẹp cho các bạn nhỏ ngồi học.',
+    fill: {
+      bank: ['trong vắt', 'hiền hậu', 'vững chắc'],
+      sents: [
+        { pre: 'Nước suối trên núi chảy ', post: '.', ans: 'trong vắt' },
+        { pre: 'Cô giáo em rất ', post: ' và yêu thương học sinh.', ans: 'hiền hậu' }
+      ]
+    },
+    scrambles: [
+      { words: ['vẽ', 'tranh', 'bé', 'đang', 'Lan'], ans: ['bé lan đang vẽ tranh'] },
+      { words: ['cho', 'bà', 'cháu', 'kể', 'nghe', 'chuyện'], ans: ['bà kể chuyện cho cháu nghe'] }
+    ]
+  },
+  {
+    id: 37, type: 'v1',
+    vowels: ['ang', 'ăng', 'âng', 'ong', 'ông', 'ung', 'ưng', 'iêc', 'iên', 'iêp'],
+    words: ['ánh nắng', 'vầng trăng', 'dòng sông', 'cái trống', 'bãi biển', 'tấm thiệp'],
+    passageTitle: 'Biển quê em (Bản in 7)',
+    passage: 'Quê của Hải nằm ngay bên bờ biển rộng lớn. Nước biển xanh biếc, sóng vỗ rì rào suốt ngày đêm. Sáng sớm, từng đoàn thuyền đánh cá nối đuôi nhau trở về đầy ắp tôm cá. Hải rất thích chạy nhảy trên bãi cát vàng mịn.',
+    q1: { q: 'Sáng sớm, đoàn thuyền đánh cá trở về mang theo gì?', opts: ['Rất nhiều vỏ ốc', 'Đầy ắp tôm cá', 'Nhiều san hô'], ans: 1 },
+    q2: { q: 'Bạn Hải thích làm gì trên bãi cát?', opts: ['Chạy nhảy trên bãi cát vàng mịn', 'Ngồi đọc sách', 'Đắp lâu đài cát'], ans: 0 },
+    findVowel: { v: 'iên', ans: ['biển'] },
+    rule: {
+      prompt: 'Chọn ng hoặc ngh điền vào chỗ chấm:',
+      choices: ['ng', 'ngh'],
+      items: [
+        { pre: 'con ', post: 'é', ans: 'ngh' },
+        { pre: '', post: 'ày Tết', ans: 'ng' },
+        { pre: '', post: 'ề nghiệp', ans: 'ngh' },
+        { pre: '', post: 'ọt ngào', ans: 'ng' }
+      ]
+    },
+    picVowels: {
+      choices: ['en', 'ong', 'ây', 'am'],
+      items: [
+        { icon: 'den', pre: 'đ', post: ' pin', ans: 'en' },
+        { icon: 'bong', pre: 'quả b', post: '', ans: 'ong' },
+        { icon: 'cay', pre: 'cái c', post: '', ans: 'ây' },
+        { icon: 'cam', pre: 'quả c', post: '', ans: 'am' }
+      ]
+    },
+    dictVowels: ['ang', 'ăng', 'âng', 'ong', 'ông', 'ung', 'ưng', 'iên', 'iêp', 'iêng'],
+    dictWords: ['măng tre', 'vầng trăng', 'chong chóng', 'bông hồng', 'trung thu', 'trứng gà', 'viên phấn', 'tấm thiệp', 'cái giếng', 'chim yến'],
+    match: [
+      { icon: 'o', word: 'cái ô' },
+      { icon: 'sach', word: 'quyển sách' },
+      { icon: 'non', word: 'cái nón' },
+      { icon: 'cam', word: 'quả cam' }
+    ],
+    copyText: 'Nghỉ hè, bố mẹ cho em về quê thăm ông bà. Em được thả diều trên cánh đồng lúa chín vàng.',
+    fill: {
+      bank: ['ấm áp', 'chín mọng', 'thân thiết'],
+      sents: [
+        { pre: 'Nắng mùa xuân thật dịu nhẹ và ', post: '.', ans: 'ấm áp' },
+        { pre: 'Mai và Đào là đôi bạn rất ', post: '.', ans: 'thân thiết' }
+      ]
+    },
+    scrambles: [
+      { words: ['trên', 'bay', 'cánh', 'diều', 'đồng'], ans: ['cánh diều bay trên đồng', 'diều bay trên cánh đồng'] },
+      { words: ['giặt', 'giúp', 'mẹ', 'chị', 'quần áo'], ans: ['chị giúp mẹ giặt quần áo'] }
+    ]
   }
 ];
 
@@ -4859,7 +5699,9 @@ function renderHome() {
   const filterByRange = (ex) => {
     if (range === '1-10') return ex.id <= 10;
     if (range === '11-20') return ex.id >= 11 && ex.id <= 20;
-    if (range === '21-30') return ex.id >= 21;
+    if (range === '21-30') return ex.id >= 21 && ex.id <= 30;
+    if (range === '31-37') return ex.id >= 31 && ex.id <= 37;
+    if (range === '38-47') return ex.id >= 38;
     return true;
   };
 
@@ -4887,8 +5729,8 @@ function renderHome() {
             <span class="px-3 py-1 rounded-full text-xs font-extrabold ${badgeBg}">
               ${isMath ? 'Toán' : 'Tiếng Việt'} • Đề ${ex.id}
             </span>
-            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${ex.id >= 21 ? 'bg-rose-100 text-rose-700' : (isV2 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600')}">
-              ${ex.id >= 21 ? 'Mới thêm' : (isV2 ? 'Dạng mới' : 'Cơ bản')}
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${ex.id >= 38 ? 'bg-fuchsia-100 text-fuchsia-700' : (ex.id >= 31 ? 'bg-indigo-100 text-indigo-700' : (ex.id >= 21 ? 'bg-rose-100 text-rose-700' : (isV2 ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600')))}">
+              ${ex.id >= 38 ? 'Toán mới' : (ex.id >= 31 ? 'Bản in mới' : (ex.id >= 21 ? 'Mới thêm' : (isV2 ? 'Dạng mới' : 'Cơ bản')))}
             </span>
           </div>
           <h3 class="text-lg font-extrabold text-slate-800 leading-snug">Đề ôn tập số ${ex.id}</h3>
@@ -4920,7 +5762,7 @@ function renderHome() {
         <div>
           <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/25 backdrop-blur-sm text-xs sm:text-sm font-extrabold mb-2">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span>Ôn tập Cuối Học Kì I • Lớp 1</span>
+            <span>Ôn tập Cuối Học Kì I • Lớp 1 • Đầy đủ 84 đề (47 Toán + 37 Tiếng Việt)</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black tracking-tight drop-shadow-sm">
             Chào Quang Đại! Hôm nay con muốn luyện đề nào?
@@ -4928,6 +5770,15 @@ function renderHome() {
           <p class="text-amber-50 text-sm sm:text-base mt-1 font-medium">
             Bấm vào từng đề để làm trực tiếp trên máy tính, nghe giọng đọc Tiếng Việt và nhận sao thưởng nhé!
           </p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <button type="button" onclick="setHomeTab('math'); setHomeRange('38-47');" class="btn-touch px-4 py-2 rounded-xl bg-white text-fuchsia-700 hover:bg-fuchsia-50 font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+              <span>Mở ngay 10 Đề Toán mới (Đề 38 – 47)</span>
+            </button>
+            <button type="button" onclick="setHomeTab('all'); setHomeRange('31-37');" class="btn-touch px-4 py-2 rounded-xl bg-white/90 text-indigo-700 hover:bg-indigo-50 font-extrabold text-xs sm:text-sm shadow-sm flex items-center gap-1.5 transition">
+              <span>Đề 31 – 37 (Bản in)</span>
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-3 gap-2.5 sm:gap-3 bg-white/20 backdrop-blur-sm p-3.5 rounded-2xl shrink-0">
@@ -4978,7 +5829,13 @@ function renderHome() {
           Đề 11 – 20
         </button>
         <button type="button" onclick="setHomeRange('21-30')" class="btn-touch px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${range === '21-30' ? 'border-rose-500 bg-rose-50 text-rose-700' : 'border-slate-200 bg-white text-slate-600'}">
-          Đề 21 – 30 (Mới)
+          Đề 21 – 30
+        </button>
+        <button type="button" onclick="setHomeRange('31-37')" class="btn-touch px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${range === '31-37' ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm' : 'border-indigo-300 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'}">
+          Đề 31 – 37 (Bản in)
+        </button>
+        <button type="button" onclick="setHomeRange('38-47')" class="btn-touch px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border-2 transition ${range === '38-47' ? 'border-fuchsia-600 bg-fuchsia-600 text-white shadow-sm' : 'border-fuchsia-300 bg-fuchsia-50 text-fuchsia-700 hover:bg-fuchsia-100'}">
+          Đề 38 – 47 (Toán mới • MỚI)
         </button>
         ${totalDone > 0 ? `
           <button type="button" onclick="askResetProgress()" class="btn-touch px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 border border-rose-200 transition" title="Xóa điểm đã lưu">
